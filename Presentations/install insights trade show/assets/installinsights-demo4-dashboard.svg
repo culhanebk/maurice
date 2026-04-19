@@ -1,0 +1,2086 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 960 1280"
+   width="960"
+   height="1280"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   version="1.1"
+   id="svg198"
+   sodipodi:docname="installinsights-demo4-dashboard.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview198"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.46851003"
+     inkscape:cx="562.42126"
+     inkscape:cy="474.90979"
+     inkscape:window-width="1660"
+     inkscape:window-height="752"
+     inkscape:window-x="0"
+     inkscape:window-y="44"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg198" />
+  <defs
+     id="defs3">
+    <linearGradient
+       id="timelineGrad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0%"
+         stop-color="#6366F1"
+         stop-opacity="0.18"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#6366F1"
+         stop-opacity="0.02"
+         id="stop2" />
+    </linearGradient>
+    <clipPath
+       id="clipTimeline">
+      <rect
+         x="148"
+         y="590"
+         width="790"
+         height="170"
+         id="rect2" />
+    </clipPath>
+    <clipPath
+       id="clipCatTimeline">
+      <rect
+         x="148"
+         y="810"
+         width="790"
+         height="180"
+         id="rect3" />
+    </clipPath>
+  </defs>
+  <!-- Background -->
+  <rect
+     width="960"
+     height="1280"
+     fill="#F7F7F5"
+     id="rect4"
+     style="fill:#ffffff" />
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <rect
+     x="0"
+     y="0"
+     width="120"
+     height="1280"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect5" />
+  <!-- Logo area -->
+  <!-- Nav: Basesite Demo -->
+  <text
+     x="16"
+     y="38"
+     font-size="10"
+     fill="#888"
+     id="text7">Basesite Demo</text>
+  <!-- Nav items -->
+  <rect
+     x="6"
+     y="50"
+     width="108"
+     height="28"
+     rx="6"
+     fill="#F3F4F6"
+     id="rect7" />
+  <text
+     x="36"
+     y="68"
+     font-size="11.5"
+     fill="#1a1a1a"
+     font-weight="500"
+     id="text8">Home</text>
+  <text
+     x="36"
+     y="92"
+     font-size="11.5"
+     fill="#888"
+     id="text9">Drawings</text>
+  <text
+     x="36"
+     y="112"
+     font-size="11.5"
+     fill="#888"
+     id="text10">Schedule</text>
+  <text
+     x="36"
+     y="132"
+     font-size="11.5"
+     fill="#888"
+     id="text11">Members</text>
+  <text
+     x="36"
+     y="152"
+     font-size="11.5"
+     fill="#888"
+     id="text12">Settings</text>
+  <!-- Nav icons (simplified) -->
+  <rect
+     x="16"
+     y="56"
+     width="12"
+     height="12"
+     rx="2"
+     fill="none"
+     stroke="#1a1a1a"
+     stroke-width="1"
+     id="rect12" />
+  <rect
+     x="16"
+     y="80"
+     width="12"
+     height="12"
+     rx="2"
+     fill="none"
+     stroke="#888"
+     stroke-width="1"
+     id="rect13" />
+  <rect
+     x="16"
+     y="100"
+     width="12"
+     height="12"
+     rx="2"
+     fill="none"
+     stroke="#888"
+     stroke-width="1"
+     id="rect14" />
+  <circle
+     cx="22"
+     cy="126"
+     r="6"
+     fill="none"
+     stroke="#888"
+     stroke-width="1"
+     id="circle14" />
+  <rect
+     x="16"
+     y="140"
+     width="12"
+     height="12"
+     rx="2"
+     fill="none"
+     stroke="#888"
+     stroke-width="1"
+     id="rect15" />
+  <!-- Collapse -->
+  <text
+     x="30"
+     y="1270"
+     font-size="10"
+     fill="#888"
+     id="text15">Collapse</text>
+  <!-- ===== MAIN CONTENT AREA ===== -->
+  <!-- Top bar -->
+  <rect
+     x="120"
+     y="0"
+     width="840"
+     height="32"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect16" />
+  <text
+     x="138"
+     y="20"
+     font-size="14"
+     font-weight="600"
+     fill="#1a1a1a"
+     id="text16">Demo 4</text>
+  <!-- Top right buttons -->
+  <text
+     x="760"
+     y="20"
+     font-size="10"
+     fill="#888"
+     id="text17">Dashboard</text>
+  <text
+     x="820"
+     y="20"
+     font-size="10"
+     fill="#888"
+     id="text18">Data Grid</text>
+  <text
+     x="880"
+     y="20"
+     font-size="10"
+     fill="#888"
+     id="text19">Heatmap</text>
+  <!-- Tabs -->
+  <rect
+     x="120"
+     y="32"
+     width="840"
+     height="30"
+     fill="#FFFFFF"
+     id="rect19" />
+  <line
+     x1="120"
+     y1="62"
+     x2="960"
+     y2="62"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="line19" />
+  <text
+     x="144"
+     y="52"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text20">Overview</text>
+  <line
+     x1="138"
+     y1="60"
+     x2="182"
+     y2="60"
+     stroke="#1a1a1a"
+     stroke-width="2"
+     id="line20" />
+  <text
+     x="200"
+     y="52"
+     font-size="12"
+     fill="#888"
+     id="text21">Test</text>
+  <text
+     x="240"
+     y="52"
+     font-size="14"
+     fill="#888"
+     id="text22">+</text>
+  <!-- Filters row -->
+  <rect
+     x="120"
+     y="62"
+     width="840"
+     height="32"
+     fill="#FFFFFF"
+     id="rect22" />
+  <!-- Filter pills -->
+  <g
+     font-size="10"
+     fill="#888"
+     id="g30">
+    <rect
+       x="138"
+       y="68"
+       width="78"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect23" />
+    <text
+       x="148"
+       y="83"
+       id="text23">All Bundles ▾</text>
+    <rect
+       x="222"
+       y="68"
+       width="80"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect24" />
+    <text
+       x="232"
+       y="83"
+       id="text24">All Systems ▾</text>
+    <rect
+       x="308"
+       y="68"
+       width="88"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect25" />
+    <text
+       x="318"
+       y="83"
+       id="text25">All Categories ▾</text>
+    <rect
+       x="402"
+       y="68"
+       width="78"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect26" />
+    <text
+       x="412"
+       y="83"
+       id="text26">All Families ▾</text>
+    <rect
+       x="486"
+       y="68"
+       width="82"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect27" />
+    <text
+       x="496"
+       y="83"
+       id="text27">All Statuses ▾</text>
+    <rect
+       x="574"
+       y="68"
+       width="70"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect28" />
+    <text
+       x="584"
+       y="83"
+       id="text28">All Types ▾</text>
+    <rect
+       x="650"
+       y="68"
+       width="70"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect29" />
+    <text
+       x="660"
+       y="83"
+       id="text29">All Users ▾</text>
+    <rect
+       x="726"
+       y="68"
+       width="70"
+       height="22"
+       rx="5"
+       fill="#FFFFFF"
+       stroke="#DDD"
+       stroke-width="0.5"
+       id="rect30" />
+    <text
+       x="736"
+       y="83"
+       id="text30">All Dates ▾</text>
+  </g>
+  <!-- ===== KPI CARDS ===== -->
+  <!-- Card 1: Total Activities -->
+  <rect
+     x="138"
+     y="100"
+     width="185"
+     height="60"
+     rx="10"
+     fill="#F3F0FF"
+     id="rect31"
+     style="fill:#ffffff;stroke:#d9d9d9;stroke-opacity:1;stroke-width:0.532;stroke-dasharray:none" />
+  <circle
+     cx="160"
+     cy="126"
+     r="14"
+     fill="#EDE9FE"
+     id="circle31" />
+  <text
+     x="155"
+     y="130"
+     font-size="10"
+     fill="#6366F1"
+     id="text31">⚡</text>
+  <text
+     x="180"
+     y="118"
+     font-size="9"
+     fill="#888"
+     text-transform="uppercase"
+     letter-spacing="0.5"
+     id="text32">TOTAL ACTIVITIES</text>
+  <text
+     x="180"
+     y="138"
+     font-size="20"
+     font-weight="600"
+     fill="#1a1a1a"
+     id="text33">7</text>
+  <!-- Card 2: Installed Length -->
+  <rect
+     x="332"
+     y="100"
+     width="185"
+     height="60"
+     rx="10"
+     fill="#FFF8E1"
+     id="rect33"
+     style="fill:#ffffff;stroke:#d9d9d9;stroke-opacity:1;stroke-width:0.4;stroke-dasharray:none" />
+  <circle
+     cx="354"
+     cy="126"
+     r="14"
+     fill="#FEF3C7"
+     id="circle33" />
+  <text
+     x="349"
+     y="130"
+     font-size="10"
+     fill="#D97706"
+     id="text34">◎</text>
+  <text
+     x="374"
+     y="118"
+     font-size="9"
+     fill="#888"
+     id="text35">INSTALLED LENGTH</text>
+  <text
+     x="374"
+     y="138"
+     font-size="20"
+     font-weight="600"
+     fill="#1a1a1a"
+     id="text36">519.9m</text>
+  <!-- Card 3: Overall Progress -->
+  <rect
+     x="526"
+     y="100"
+     width="185"
+     height="60"
+     rx="10"
+     fill="#FFF0F6"
+     id="rect36"
+     style="fill:#ffffff;stroke:#d9d9d9;stroke-opacity:1;stroke-width:0.5;stroke-dasharray:none" />
+  <circle
+     cx="548"
+     cy="126"
+     r="14"
+     fill="#FCE7F3"
+     id="circle36" />
+  <text
+     x="543"
+     y="130"
+     font-size="10"
+     fill="#DB2777"
+     id="text37">↗</text>
+  <text
+     x="568"
+     y="118"
+     font-size="9"
+     fill="#888"
+     id="text38">OVERALL PROGRESS</text>
+  <text
+     x="568"
+     y="138"
+     font-size="20"
+     font-weight="600"
+     fill="#1a1a1a"
+     id="text39">35.2%</text>
+  <!-- Card 4: Installed Items -->
+  <rect
+     x="720"
+     y="100"
+     width="185"
+     height="60"
+     rx="10"
+     fill="#E8FFF3"
+     id="rect39"
+     style="stroke:#d9d9d9;stroke-opacity:1;stroke-width:0.5;stroke-dasharray:none;fill:#ffffff" />
+  <circle
+     cx="742"
+     cy="126"
+     r="14"
+     fill="#D1FAE5"
+     id="circle39" />
+  <text
+     x="737"
+     y="130"
+     font-size="10"
+     fill="#059669"
+     id="text40">▣</text>
+  <text
+     x="762"
+     y="118"
+     font-size="9"
+     fill="#888"
+     id="text41">INSTALLED ITEMS</text>
+  <text
+     x="762"
+     y="138"
+     font-size="20"
+     font-weight="600"
+     fill="#1a1a1a"
+     id="text42">1.1K</text>
+  <!-- ===== PROGRESS BY SYSTEM (horizontal bar chart) ===== -->
+  <rect
+     x="137.16153"
+     y="188.3501"
+     width="388"
+     height="215"
+     rx="10"
+     fill="#ffffff"
+     stroke="#e5e5e5"
+     stroke-width="0.5"
+     id="rect42" />
+  <text
+     x="246.5611"
+     y="225.56721"
+     text-anchor="end"
+     id="text48-8"
+     style="font-size:8px"><tspan
+       style="fill:#999999"
+       id="tspan1">Mech. Supply Air 13</tspan></text>
+  <text
+     x="152"
+     y="192"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text43">Progress by system</text>
+  <text
+     x="152"
+     y="205"
+     font-size="9"
+     fill="#888"
+     id="text44">Top systems/services by installed length</text>
+  <!-- Bars -->
+  <g
+     font-size="8.5"
+     fill="#888"
+     id="g54">
+    <rect
+       x="252"
+       y="215"
+       width="245.80766"
+       height="12"
+       rx="1.9664613"
+       fill="#f59e0b"
+       id="rect45"
+       style="stroke-width:0.99158" />
+    <text
+       x="248"
+       y="240"
+       text-anchor="end"
+       id="text46">Hydronic Return</text>
+    <rect
+       x="252"
+       y="231"
+       width="187.56844"
+       height="12"
+       rx="4.5748401"
+       fill="#10b981"
+       id="rect46"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="256"
+       text-anchor="end"
+       id="text47">Mech. Supply Air 12</text>
+    <rect
+       x="252"
+       y="247"
+       width="118.94584"
+       height="12"
+       rx="4.5748401"
+       fill="#3b82f6"
+       id="rect47"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="272"
+       text-anchor="end"
+       id="text48">Mech. Supply Air 13</text>
+    <rect
+       x="252"
+       y="263"
+       width="96.07164"
+       height="12"
+       rx="4.5748401"
+       fill="#3b82f6"
+       id="rect48"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="288"
+       text-anchor="end"
+       id="text49">Mech. Supply Air 10</text>
+    <rect
+       x="252"
+       y="279"
+       width="68.622597"
+       height="12"
+       rx="4.5748401"
+       fill="#6366f1"
+       id="rect49"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="304"
+       text-anchor="end"
+       id="text50">Mech. Exhaust Air 2</text>
+    <rect
+       x="252"
+       y="295"
+       width="50.323238"
+       height="12"
+       rx="4.5748401"
+       fill="#8b5cf6"
+       id="rect50"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="320"
+       text-anchor="end"
+       id="text51">Hyd. Supply/Hyd. Retur...</text>
+    <rect
+       x="252"
+       y="311"
+       width="27.449039"
+       height="12"
+       rx="4.5748401"
+       fill="#a78bfa"
+       id="rect51"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="336"
+       text-anchor="end"
+       id="text52">Hyd. Supply/Hyd. Retur...</text>
+    <rect
+       x="252"
+       y="327"
+       width="22.874199"
+       height="12"
+       rx="4.5748401"
+       fill="#a78bfa"
+       id="rect52"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="352"
+       text-anchor="end"
+       id="text53">Hyd. Supply/Hyd. Retur...</text>
+    <rect
+       x="252"
+       y="343"
+       width="18.29936"
+       height="12"
+       rx="4.5748401"
+       fill="#c4b5fd"
+       id="rect53"
+       style="stroke-width:1.51242" />
+    <text
+       x="248"
+       y="368"
+       text-anchor="end"
+       id="text54">Hyd. Supply/Hyd. Retur...</text>
+    <rect
+       x="252"
+       y="359"
+       width="13.72452"
+       height="12"
+       rx="4.5748401"
+       fill="#c4b5fd"
+       id="rect54"
+       style="stroke-width:1.51242" />
+  </g>
+  <!-- X-axis labels -->
+  <line
+     x1="252"
+     y1="375"
+     x2="510"
+     y2="375"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="line54" />
+  <g
+     font-size="8"
+     fill="#AAA"
+     id="g61">
+    <text
+       x="252"
+       y="384"
+       id="text55">0m</text>
+    <text
+       x="295"
+       y="384"
+       id="text56">100m</text>
+    <text
+       x="338"
+       y="384"
+       id="text57">200m</text>
+    <text
+       x="381"
+       y="384"
+       id="text58">300m</text>
+    <text
+       x="424"
+       y="384"
+       id="text59">400m</text>
+    <text
+       x="467"
+       y="384"
+       id="text60">500m</text>
+    <text
+       x="502"
+       y="384"
+       id="text61">600m</text>
+  </g>
+  <!-- ===== PROGRESS BY CATEGORY (donut chart) ===== -->
+  <rect
+     x="536"
+     y="172"
+     width="388"
+     height="215"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect61" />
+  <text
+     x="550"
+     y="192"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text62">Progress by category</text>
+  <text
+     x="550"
+     y="205"
+     font-size="9"
+     fill="#888"
+     id="text63">Distribution by element category</text>
+  <!-- Donut chart (computed arcs) -->
+  <g
+     id="g68">
+    <!-- Cable Trays 53% -->
+    <path
+       d="M660.9,235.0 A65,65 0 1,1 648.7,364.0"
+       fill="none"
+       stroke="#F59E0B"
+       stroke-width="24"
+       id="path63" />
+    <!-- Ducts 23% -->
+    <path
+       d="M647.0,363.7 A65,65 0 0,1 595.1,296.8"
+       fill="none"
+       stroke="#3B82F6"
+       stroke-width="24"
+       id="path64" />
+    <!-- Pipes 20% -->
+    <path
+       d="M595.2,295.1 A65,65 0 0,1 643.0,237.3"
+       fill="none"
+       stroke="#10B981"
+       stroke-width="24"
+       id="path65" />
+    <!-- Flex Ducts 3% -->
+    <path
+       d="M644.7,236.8 A65,65 0 0,1 655.1,235.2"
+       fill="none"
+       stroke="#EF4444"
+       stroke-width="24"
+       id="path66" />
+    <!-- Conduits 1% -->
+    <path
+       d="M656.8,235.1 A65,65 0 0,1 659.1,235.0"
+       fill="none"
+       stroke="#6366F1"
+       stroke-width="24"
+       id="path67" />
+    <!-- Center text -->
+    <text
+       x="660"
+       y="296"
+       text-anchor="middle"
+       font-size="18"
+       font-weight="600"
+       fill="#1a1a1a"
+       id="text67">786.5</text>
+    <text
+       x="660"
+       y="312"
+       text-anchor="middle"
+       font-size="9"
+       fill="#888"
+       id="text68">total</text>
+  </g>
+  <!-- Legend -->
+  <rect
+     x="760"
+     y="225"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#f59e0b"
+     id="rect68"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="233"
+     fill="#555555"
+     id="text69"
+     style="font-size:9px">Cable Trays (53%)</text>
+  <rect
+     x="760"
+     y="241"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#3b82f6"
+     id="rect69"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="249"
+     fill="#555555"
+     id="text70"
+     style="font-size:9px">Ducts (23%)</text>
+  <rect
+     x="760"
+     y="257"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#10b981"
+     id="rect70"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="265"
+     fill="#555555"
+     id="text71"
+     style="font-size:9px">Pipes (20%)</text>
+  <rect
+     x="760"
+     y="273"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#ef4444"
+     id="rect71"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="281"
+     fill="#555555"
+     id="text72"
+     style="font-size:9px">Flex Ducts (3%)</text>
+  <rect
+     x="760"
+     y="289"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#6366f1"
+     id="rect72"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="297"
+     fill="#555555"
+     id="text73"
+     style="font-size:9px">Conduits (1%)</text>
+  <rect
+     x="760"
+     y="305"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#ec4899"
+     id="rect73"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="313"
+     fill="#555555"
+     id="text74"
+     style="font-size:9px">Pipe Fittings (0%)</text>
+  <rect
+     x="760"
+     y="321"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#14b8a6"
+     id="rect74"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="329"
+     fill="#555555"
+     id="text75"
+     style="font-size:9px">Duct Fittings (0%)</text>
+  <rect
+     x="760"
+     y="337"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#8b5cf6"
+     id="rect75"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="345"
+     fill="#555555"
+     id="text76"
+     style="font-size:9px">Mechanical Equip. (0%)</text>
+  <rect
+     x="760"
+     y="353"
+     width="8"
+     height="8"
+     rx="1.5"
+     fill="#f97316"
+     id="rect76"
+     style="font-size:9px" />
+  <text
+     x="772"
+     y="361"
+     fill="#555555"
+     id="text77"
+     style="font-size:9px">Cable Tray Fittings (0%)</text>
+  <!-- ===== ACTIVITIES BY STATUS ===== -->
+  <rect
+     x="138"
+     y="398"
+     width="388"
+     height="170"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect77" />
+  <text
+     x="152"
+     y="418"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text78">Activities by status</text>
+  <text
+     x="152"
+     y="431"
+     font-size="9"
+     fill="#888"
+     id="text79">Activity count by current status</text>
+  <!-- Single bar -->
+  <text
+     x="152"
+     y="490"
+     font-size="9"
+     fill="#888"
+     id="text80">In Progress</text>
+  <rect
+     x="152"
+     y="500"
+     width="350"
+     height="30"
+     rx="4"
+     fill="#F59E0B"
+     id="rect80" />
+  <!-- X-axis -->
+  <g
+     font-size="8"
+     fill="#AAA"
+     id="g88">
+    <text
+       x="152"
+       y="546"
+       id="text81">0</text>
+    <text
+       x="202"
+       y="546"
+       id="text82">1</text>
+    <text
+       x="252"
+       y="546"
+       id="text83">2</text>
+    <text
+       x="302"
+       y="546"
+       id="text84">3</text>
+    <text
+       x="352"
+       y="546"
+       id="text85">4</text>
+    <text
+       x="402"
+       y="546"
+       id="text86">5</text>
+    <text
+       x="452"
+       y="546"
+       id="text87">6</text>
+    <text
+       x="502"
+       y="546"
+       id="text88">7</text>
+  </g>
+  <!-- ===== PROGRESS BY ZONE (donut) ===== -->
+  <rect
+     x="536"
+     y="398"
+     width="388"
+     height="170"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect88" />
+  <text
+     x="550"
+     y="418"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text89">Progress by zone</text>
+  <text
+     x="550"
+     y="431"
+     font-size="9"
+     fill="#888"
+     id="text90">Installed length across zones</text>
+  <!-- Zone donut (computed arcs) -->
+  <g
+     id="g92">
+    <!-- Unassigned 99% -->
+    <path
+       d="M700.7,450.0 A50,50 0 1,1 696.2,450.1"
+       fill="none"
+       stroke="#3B82F6"
+       stroke-width="20"
+       id="path90" />
+    <!-- dfgdfg 1% -->
+    <path
+       d="M697.5,450.1 A50,50 0 0,1 699.3,450.0"
+       fill="none"
+       stroke="#F59E0B"
+       stroke-width="20"
+       id="path91" />
+    <text
+       x="700"
+       y="496"
+       text-anchor="middle"
+       font-size="16"
+       font-weight="600"
+       fill="#1a1a1a"
+       id="text91">519.9</text>
+    <text
+       x="700"
+       y="510"
+       text-anchor="middle"
+       font-size="9"
+       fill="#888"
+       id="text92">total</text>
+  </g>
+  <!-- Zone legend -->
+  <g
+     font-size="9"
+     transform="translate(616, 550)"
+     id="g94">
+    <rect
+       x="0"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#3B82F6"
+       id="rect92" />
+    <text
+       x="12"
+       y="8"
+       fill="#555"
+       id="text93">Unassigned (99%)</text>
+    <rect
+       x="120"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#F59E0B"
+       id="rect93" />
+    <text
+       x="132"
+       y="8"
+       fill="#555"
+       id="text94">dfgdfg (1%)</text>
+  </g>
+  <!-- ===== INSTALLATION TIMELINE ===== -->
+  <rect
+     x="138"
+     y="580"
+     width="790"
+     height="200"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect94" />
+  <text
+     x="152"
+     y="600"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text95">Installation timeline</text>
+  <text
+     x="152"
+     y="613"
+     font-size="9"
+     fill="#888"
+     id="text96">Cumulative installation progress over time</text>
+  <!-- Y-axis labels -->
+  <g
+     font-size="8"
+     fill="#AAA"
+     text-anchor="end"
+     id="g105">
+    <text
+       x="165"
+       y="635"
+       id="text97">800</text>
+    <text
+       x="165"
+       y="655"
+       id="text98">700</text>
+    <text
+       x="165"
+       y="675"
+       id="text99">600</text>
+    <text
+       x="165"
+       y="695"
+       id="text100">500</text>
+    <text
+       x="165"
+       y="715"
+       id="text101">400</text>
+    <text
+       x="165"
+       y="735"
+       id="text102">300</text>
+    <text
+       x="165"
+       y="755"
+       id="text103">200</text>
+    <text
+       x="165"
+       y="765"
+       id="text104">100</text>
+    <text
+       x="165"
+       y="775"
+       id="text105">0</text>
+  </g>
+  <!-- Grid lines -->
+  <g
+     stroke="#F0F0F0"
+     stroke-width="0.5"
+     id="g111">
+    <line
+       x1="170"
+       y1="632"
+       x2="910"
+       y2="632"
+       id="line105" />
+    <line
+       x1="170"
+       y1="652"
+       x2="910"
+       y2="652"
+       id="line106" />
+    <line
+       x1="170"
+       y1="672"
+       x2="910"
+       y2="672"
+       id="line107" />
+    <line
+       x1="170"
+       y1="692"
+       x2="910"
+       y2="692"
+       id="line108" />
+    <line
+       x1="170"
+       y1="712"
+       x2="910"
+       y2="712"
+       id="line109" />
+    <line
+       x1="170"
+       y1="732"
+       x2="910"
+       y2="732"
+       id="line110" />
+    <line
+       x1="170"
+       y1="752"
+       x2="910"
+       y2="752"
+       id="line111" />
+  </g>
+  <!-- S-curve line -->
+  <g
+     clip-path="url(#clipTimeline)"
+     id="g112">
+    <path
+       d="M170,765 L216,760 L262,755 L308,745 L354,720 L400,700 L446,680 L492,650 L538,640 L584,638 L630,637 L676,636 L722,635 L768,634 L814,634 L860,633"
+       fill="none"
+       stroke="#6366F1"
+       stroke-width="2.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path111" />
+    <!-- Fill area -->
+    <path
+       d="M170,765 L216,760 L262,755 L308,745 L354,720 L400,700 L446,680 L492,650 L538,640 L584,638 L630,637 L676,636 L722,635 L768,634 L814,634 L860,633 L860,775 L170,775 Z"
+       fill="url(#timelineGrad)"
+       id="path112" />
+  </g>
+  <!-- X-axis labels -->
+  <g
+     font-size="8"
+     fill="#AAA"
+     id="g120">
+    <text
+       x="170"
+       y="775"
+       id="text112">Mar 10</text>
+    <text
+       x="216"
+       y="775"
+       id="text113">Mar 11</text>
+    <text
+       x="308"
+       y="775"
+       id="text114">Mar 13</text>
+    <text
+       x="400"
+       y="775"
+       id="text115">Mar 15</text>
+    <text
+       x="492"
+       y="775"
+       id="text116">Mar 16</text>
+    <text
+       x="584"
+       y="775"
+       id="text117">Mar 18</text>
+    <text
+       x="676"
+       y="775"
+       id="text118">Mar 20</text>
+    <text
+       x="768"
+       y="775"
+       id="text119">Mar 22</text>
+    <text
+       x="860"
+       y="775"
+       id="text120">Mar 24</text>
+  </g>
+  <!-- ===== INSTALLATION TIMELINE BY CATEGORY ===== -->
+  <rect
+     x="138"
+     y="795"
+     width="790"
+     height="220"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect120" />
+  <text
+     x="152"
+     y="815"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text121">Installation timeline by category</text>
+  <text
+     x="152"
+     y="828"
+     font-size="9"
+     fill="#888"
+     id="text122">Cumulative progress broken down by element category</text>
+  <!-- Y-axis -->
+  <g
+     font-size="8"
+     fill="#AAA"
+     text-anchor="end"
+     id="g132">
+    <text
+       x="165"
+       y="848"
+       id="text123">450</text>
+    <text
+       x="165"
+       y="868"
+       id="text124">400</text>
+    <text
+       x="165"
+       y="888"
+       id="text125">350</text>
+    <text
+       x="165"
+       y="908"
+       id="text126">300</text>
+    <text
+       x="165"
+       y="928"
+       id="text127">250</text>
+    <text
+       x="165"
+       y="948"
+       id="text128">200</text>
+    <text
+       x="165"
+       y="958"
+       id="text129">150</text>
+    <text
+       x="165"
+       y="968"
+       id="text130">100</text>
+    <text
+       x="165"
+       y="978"
+       id="text131">50</text>
+    <text
+       x="165"
+       y="988"
+       id="text132">0</text>
+  </g>
+  <!-- Grid -->
+  <g
+     stroke="#F0F0F0"
+     stroke-width="0.5"
+     id="g139">
+    <line
+       x1="170"
+       y1="845"
+       x2="910"
+       y2="845"
+       id="line132" />
+    <line
+       x1="170"
+       y1="865"
+       x2="910"
+       y2="865"
+       id="line133" />
+    <line
+       x1="170"
+       y1="885"
+       x2="910"
+       y2="885"
+       id="line134" />
+    <line
+       x1="170"
+       y1="905"
+       x2="910"
+       y2="905"
+       id="line135" />
+    <line
+       x1="170"
+       y1="925"
+       x2="910"
+       y2="925"
+       id="line136" />
+    <line
+       x1="170"
+       y1="945"
+       x2="910"
+       y2="945"
+       id="line137" />
+    <line
+       x1="170"
+       y1="965"
+       x2="910"
+       y2="965"
+       id="line138" />
+    <line
+       x1="170"
+       y1="985"
+       x2="910"
+       y2="985"
+       id="line139" />
+  </g>
+  <!-- Stacked areas - Cable Trays (amber) -->
+  <g
+     clip-path="url(#clipCatTimeline)"
+     id="g141">
+    <path
+       d="M170,985 L170,975 L216,970 L262,965 L308,955 L354,935 L400,915 L446,890 L492,860 L538,855 L584,850 L630,845 L676,840 L722,838 L768,836 L814,835 L860,834 L860,985 Z"
+       fill="#F59E0B"
+       fill-opacity="0.25"
+       stroke="#F59E0B"
+       stroke-width="1.5"
+       id="path139" />
+    <!-- Ducts (blue) -->
+    <path
+       d="M170,985 L170,980 L216,978 L262,976 L308,972 L354,960 L400,950 L446,938 L492,920 L538,918 L584,916 L630,914 L676,912 L722,910 L768,908 L814,907 L860,906 L860,985 Z"
+       fill="#3B82F6"
+       fill-opacity="0.2"
+       stroke="#3B82F6"
+       stroke-width="1.5"
+       id="path140" />
+    <!-- Pipes (green) -->
+    <path
+       d="M170,985 L170,982 L216,981 L262,980 L308,977 L354,968 L400,960 L446,954 L492,948 L538,946 L584,945 L630,944 L676,943 L722,942 L768,941 L814,940 L860,939 L860,985 Z"
+       fill="#10B981"
+       fill-opacity="0.2"
+       stroke="#10B981"
+       stroke-width="1.5"
+       id="path141" />
+  </g>
+  <!-- X-axis -->
+  <g
+     font-size="8"
+     fill="#AAA"
+     id="g149">
+    <text
+       x="170"
+       y="1000"
+       id="text141">Mar 10</text>
+    <text
+       x="216"
+       y="1000"
+       id="text142">Mar 11</text>
+    <text
+       x="308"
+       y="1000"
+       id="text143">Mar 13</text>
+    <text
+       x="400"
+       y="1000"
+       id="text144">Mar 15</text>
+    <text
+       x="492"
+       y="1000"
+       id="text145">Mar 16</text>
+    <text
+       x="584"
+       y="1000"
+       id="text146">Mar 18</text>
+    <text
+       x="676"
+       y="1000"
+       id="text147">Mar 20</text>
+    <text
+       x="768"
+       y="1000"
+       id="text148">Mar 22</text>
+    <text
+       x="860"
+       y="1000"
+       id="text149">Mar 24</text>
+  </g>
+  <!-- Category legend -->
+  <g
+     font-size="8"
+     fill="#888"
+     transform="translate(250, 1010)"
+     id="g158">
+    <rect
+       x="0"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#F59E0B"
+       id="rect149" />
+    <text
+       x="12"
+       y="8"
+       id="text150">Cable Trays</text>
+    <rect
+       x="80"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#3B82F6"
+       id="rect150" />
+    <text
+       x="92"
+       y="8"
+       id="text151">Ducts</text>
+    <rect
+       x="130"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#10B981"
+       id="rect151" />
+    <text
+       x="142"
+       y="8"
+       id="text152">Pipes</text>
+    <rect
+       x="175"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#EF4444"
+       id="rect152" />
+    <text
+       x="187"
+       y="8"
+       id="text153">Flex Ducts</text>
+    <rect
+       x="235"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#6366F1"
+       id="rect153" />
+    <text
+       x="247"
+       y="8"
+       id="text154">Conduits</text>
+    <rect
+       x="295"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#EC4899"
+       id="rect154" />
+    <text
+       x="307"
+       y="8"
+       id="text155">Pipe Fittings</text>
+    <rect
+       x="370"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#14B8A6"
+       id="rect155" />
+    <text
+       x="382"
+       y="8"
+       id="text156">Cable Tray Fittings</text>
+    <rect
+       x="470"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#8B5CF6"
+       id="rect156" />
+    <text
+       x="482"
+       y="8"
+       id="text157">Duct Fittings</text>
+    <rect
+       x="545"
+       y="0"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="#F97316"
+       id="rect157" />
+    <text
+       x="557"
+       y="8"
+       id="text158">Mechanical Equip.</text>
+  </g>
+  <!-- ===== TOP SYSTEMS DETAIL ===== -->
+  <rect
+     x="138"
+     y="1030"
+     width="388"
+     height="240"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect158" />
+  <text
+     x="152"
+     y="1050"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text159">Top systems detail</text>
+  <text
+     x="152"
+     y="1063"
+     font-size="9"
+     fill="#888"
+     id="text160">Installed length by system</text>
+  <g
+     font-size="10"
+     id="g192">
+    <!-- Row 1 -->
+    <text
+       x="156"
+       y="1085"
+       fill="#AAA"
+       font-size="9"
+       id="text161">1.</text>
+    <circle
+       cx="175"
+       cy="1082"
+       r="4"
+       fill="#3B82F6"
+       id="circle161" />
+    <text
+       x="185"
+       y="1085"
+       fill="#1a1a1a"
+       id="text162">Unknown</text>
+    <text
+       x="470"
+       y="1085"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text163">501.7</text>
+    <text
+       x="510"
+       y="1085"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text164">64%</text>
+    <line
+       x1="152"
+       y1="1092"
+       x2="520"
+       y2="1092"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line164" />
+    <!-- Row 2 -->
+    <text
+       x="156"
+       y="1108"
+       fill="#AAA"
+       font-size="9"
+       id="text165">2.</text>
+    <circle
+       cx="175"
+       cy="1105"
+       r="4"
+       fill="#F59E0B"
+       id="circle165" />
+    <rect
+       x="185"
+       y="1112"
+       width="40"
+       height="3"
+       rx="1"
+       fill="#F59E0B"
+       id="rect165" />
+    <text
+       x="185"
+       y="1108"
+       fill="#1a1a1a"
+       id="text166">Hydronic Supply</text>
+    <text
+       x="470"
+       y="1108"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text167">74.4</text>
+    <text
+       x="510"
+       y="1108"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text168">9%</text>
+    <line
+       x1="152"
+       y1="1115"
+       x2="520"
+       y2="1115"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line168" />
+    <!-- Row 3 -->
+    <text
+       x="156"
+       y="1131"
+       fill="#AAA"
+       font-size="9"
+       id="text169">3.</text>
+    <circle
+       cx="175"
+       cy="1128"
+       r="4"
+       fill="#10B981"
+       id="circle169" />
+    <text
+       x="185"
+       y="1131"
+       fill="#1a1a1a"
+       id="text170">Hydronic Return</text>
+    <text
+       x="470"
+       y="1131"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text171">65.5</text>
+    <text
+       x="510"
+       y="1131"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text172">8%</text>
+    <line
+       x1="152"
+       y1="1138"
+       x2="520"
+       y2="1138"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line172" />
+    <!-- Row 4 -->
+    <text
+       x="156"
+       y="1154"
+       fill="#AAA"
+       font-size="9"
+       id="text173">4.</text>
+    <circle
+       cx="175"
+       cy="1151"
+       r="4"
+       fill="#EF4444"
+       id="circle173" />
+    <text
+       x="185"
+       y="1154"
+       fill="#1a1a1a"
+       id="text174">Mechanical Supply Air 15</text>
+    <text
+       x="470"
+       y="1154"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text175">43.0</text>
+    <text
+       x="510"
+       y="1154"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text176">5%</text>
+    <line
+       x1="152"
+       y1="1161"
+       x2="520"
+       y2="1161"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line176" />
+    <!-- Row 5 -->
+    <text
+       x="156"
+       y="1177"
+       fill="#AAA"
+       font-size="9"
+       id="text177">5.</text>
+    <circle
+       cx="175"
+       cy="1174"
+       r="4"
+       fill="#8B5CF6"
+       id="circle177" />
+    <text
+       x="185"
+       y="1177"
+       fill="#1a1a1a"
+       id="text178">Mechanical Supply Air 12</text>
+    <text
+       x="470"
+       y="1177"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text179">24.2</text>
+    <text
+       x="510"
+       y="1177"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text180">3%</text>
+    <line
+       x1="152"
+       y1="1184"
+       x2="520"
+       y2="1184"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line180" />
+    <!-- Row 6 -->
+    <text
+       x="156"
+       y="1200"
+       fill="#AAA"
+       font-size="9"
+       id="text181">6.</text>
+    <circle
+       cx="175"
+       cy="1197"
+       r="4"
+       fill="#EC4899"
+       id="circle181" />
+    <text
+       x="185"
+       y="1200"
+       fill="#1a1a1a"
+       id="text182">Fire Protection Wet 1</text>
+    <text
+       x="470"
+       y="1200"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text183">20.5</text>
+    <text
+       x="510"
+       y="1200"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text184">3%</text>
+    <line
+       x1="152"
+       y1="1207"
+       x2="520"
+       y2="1207"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line184" />
+    <!-- Row 7 -->
+    <text
+       x="156"
+       y="1223"
+       fill="#AAA"
+       font-size="9"
+       id="text185">7.</text>
+    <circle
+       cx="175"
+       cy="1220"
+       r="4"
+       fill="#14B8A6"
+       id="circle185" />
+    <text
+       x="185"
+       y="1223"
+       fill="#1a1a1a"
+       id="text186">Mechanical Supply Air 13</text>
+    <text
+       x="470"
+       y="1223"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text187">17.7</text>
+    <text
+       x="510"
+       y="1223"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text188">2%</text>
+    <line
+       x1="152"
+       y1="1230"
+       x2="520"
+       y2="1230"
+       stroke="#F0F0F0"
+       stroke-width="0.5"
+       id="line188" />
+    <!-- Row 8 -->
+    <text
+       x="156"
+       y="1246"
+       fill="#AAA"
+       font-size="9"
+       id="text189">8.</text>
+    <circle
+       cx="175"
+       cy="1243"
+       r="4"
+       fill="#F97316"
+       id="circle189" />
+    <text
+       x="185"
+       y="1246"
+       fill="#1a1a1a"
+       id="text190">Mechanical Supply Air 16</text>
+    <text
+       x="470"
+       y="1246"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text191">13.7</text>
+    <text
+       x="510"
+       y="1246"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text192">2%</text>
+  </g>
+  <!-- ===== ACTIVITIES BY STATUS (detail) ===== -->
+  <rect
+     x="536"
+     y="1030"
+     width="388"
+     height="240"
+     rx="10"
+     fill="#FFFFFF"
+     stroke="#E5E5E5"
+     stroke-width="0.5"
+     id="rect192" />
+  <text
+     x="550"
+     y="1050"
+     font-size="12"
+     font-weight="500"
+     fill="#1a1a1a"
+     id="text193">Activities by status</text>
+  <text
+     x="550"
+     y="1063"
+     font-size="9"
+     fill="#888"
+     id="text194">Detailed status breakdown</text>
+  <g
+     font-size="10"
+     id="g198">
+    <text
+       x="554"
+       y="1085"
+       fill="#AAA"
+       font-size="9"
+       id="text195">1.</text>
+    <circle
+       cx="573"
+       cy="1082"
+       r="4"
+       fill="#3B82F6"
+       id="circle195" />
+    <text
+       x="583"
+       y="1085"
+       fill="#1a1a1a"
+       id="text196">In Progress</text>
+    <text
+       x="870"
+       y="1085"
+       fill="#1a1a1a"
+       text-anchor="end"
+       font-weight="500"
+       id="text197">7</text>
+    <text
+       x="910"
+       y="1085"
+       fill="#AAA"
+       text-anchor="end"
+       font-size="9"
+       id="text198">100%</text>
+  </g>
+  <text
+     xml:space="preserve"
+     style="font-weight:bold;font-size:8px;font-family:Switzer;-inkscape-font-specification:'Switzer Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:#d9d9d9;stroke-width:0.5;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     x="84.758072"
+     y="311.11197"
+     id="text3"><tspan
+       sodipodi:role="line"
+       id="tspan3"
+       x="84.758072"
+       y="311.11197">s</tspan></text>
+  <g
+     id="g1"
+     transform="matrix(0.17714218,0,0,0.17714218,9.335665,-3.0456155)">
+    <g
+       id="g8"
+       transform="matrix(1.1197518,0,0,1.0839114,-18.678863,13.766784)"
+       style="fill:#2900cc;fill-opacity:1">
+      <path
+         id="path1-5-4"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.61"
+         d="m 66.768927,70.732906 c -1.804793,0 -3.497576,0.433285 -5.003626,1.269895 1.292479,1.357064 2.401506,3.022039 3.282417,4.977711 a 6.0334106,6.0334106 0 0 1 1.748763,-0.258639 6.0334106,6.0334106 0 0 1 6.033781,6.032194 6.0334106,6.0334106 0 0 1 -5.487565,6.009758 c 5.62e-4,0.08907 0,0.178758 0,0.268894 0,7.436266 -2.290934,16.012621 -5.115585,23.761721 2.430343,5.3504 4.541815,9.02846 4.541815,9.02846 0,0 11.726671,-20.43612 11.726671,-35.033498 0,-10.218204 -5.099043,-16.056547 -11.726671,-16.056547 z m -9.886539,6.738613 c -1.170536,2.483964 -1.840184,5.612945 -1.840184,9.317939 0,1.321577 0.09476,2.690829 0.27042,4.088664 a 8.0147773,8.0147773 0 0 0 4.507296,-7.207291 8.0147773,8.0147773 0 0 0 -2.937686,-6.199312 z" />
+      <circle
+         cx="48.596443"
+         cy="57.727844"
+         fill="#5b4fe8"
+         id="circle1-90"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.882172"
+         r="8.8216934" />
+      <path
+         id="path1-2"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.737288"
+         d="m 47.98462,69.537325 c -8.010557,0 -14.173093,7.057328 -14.173093,19.407704 0,17.643381 14.173093,42.344131 14.173093,42.344131 0,0 14.173402,-24.70075 14.173402,-42.344131 0,-12.350376 -6.162537,-19.407704 -14.173402,-19.407704 z m 0.03584,7.238274 a 7.2923803,7.2923803 0 0 1 7.293486,7.291691 7.2923803,7.2923803 0 0 1 -7.293486,7.293393 7.2923803,7.2923803 0 0 1 -7.291692,-7.293393 7.2923803,7.2923803 0 0 1 7.291692,-7.291691 z" />
+      <circle
+         cx="66.7686"
+         cy="61.974228"
+         fill="#5b4fe8"
+         id="circle1-9-0"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.729871"
+         r="7.2987003" />
+    </g>
+    <text
+       x="82.300262"
+       y="127.01947"
+       class="t-install"
+       id="text1-3"
+       style="font-weight:500;font-size:62.4666px;font-family:Switzer, 'DM Sans', Inter, system-ui, sans-serif;letter-spacing:-0.493154px;fill:#dcdce4;stroke-width:1.64384"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:Switzer;-inkscape-font-specification:'Switzer Semi-Bold';fill:#000000;stroke-width:1.64384"
+         id="tspan364-8">Install</tspan></text>
+    <text
+       x="262.40445"
+       y="126.63527"
+       class="t-insights"
+       id="text2-2"
+       style="font-weight:500;font-size:62.4666px;font-family:Switzer, 'DM Sans', Inter, system-ui, sans-serif;letter-spacing:-0.493154px;fill:#5b4fe8;stroke-width:1.64384"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:Switzer;-inkscape-font-specification:'Switzer Semi-Bold';fill:#2900cc;fill-opacity:1;stroke-width:1.64384"
+         id="tspan366-1">Insights</tspan></text>
+  </g>
+</svg>

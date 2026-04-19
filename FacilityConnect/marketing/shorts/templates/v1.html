@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FacilityConnect Short</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3300ca;
+    --primary-container: #4C33E1;
+    --surface: #fbf9f8;
+    --surface-low: #f5f3f3;
+    --surface-lowest: #ffffff;
+    --surface-high: #edeaea;
+    --on-surface: #1b1c1c;
+    --on-primary: #ffffff;
+    --primary-fixed-dim: #c4b5fd;
+    --accent-glow: rgba(76, 51, 225, 0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    background: #0a0a0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden;
+  }
+
+  .canvas {
+    width: 1080px;
+    height: 1920px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: hidden;
+    background: var(--on-surface);
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(var(--canvas-scale, 0.5));
+  }
+
+  /* ── BACKGROUND LAYERS ── */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(76,51,225,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76,51,225,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px,60px); }
+  }
+
+  .bg-gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0;
+    animation: orbPulse 6s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 700px; height: 700px;
+    top: -100px; left: -200px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    animation-delay: 0s;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    bottom: 200px; right: -150px;
+    background: radial-gradient(circle, var(--primary-container) 0%, transparent 70%);
+    animation-delay: 3s;
+  }
+  .orb-3 {
+    width: 400px; height: 400px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+    animation-delay: 1.5s;
+  }
+  @keyframes orbPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.15); }
+  }
+  .orb-3 {
+    animation-name: orbPulseCenter;
+  }
+  @keyframes orbPulseCenter {
+    0%, 100% { opacity: 0.3; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity: 0.55; transform: translate(-50%,-50%) scale(1.2); }
+  }
+
+  /* ── NOISE OVERLAY ── */
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── CONTENT FLOW CONTAINER ── */
+  .content-flow {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 70px;
+    height: 100%;
+  }
+
+  /* ── TOP BRAND BAR ── */
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeSlideDown 0.8s ease-out 0.3s forwards;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px var(--accent-glow);
+  }
+  .logo-mark svg { width: 28px; height: 28px; }
+  .logo-text {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--surface);
+    letter-spacing: -0.02em;
+  }
+  .logo-text span { color: var(--primary-fixed-dim); }
+  .brand-tag {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background: rgba(76,51,225,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 100px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-fixed-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeSlideUp 0.7s ease-out 0.6s forwards;
+  }
+  .eyebrow-dot {
+    width: 10px; height: 10px;
+    background: var(--primary-container);
+    border-radius: 50%;
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-headline {
+    font-size: 108px;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--surface);
+    margin-bottom: 50px;
+  }
+  .hero-headline .line {
+    display: block;
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  .hero-headline .line:nth-child(1) { animation: headlineReveal 0.9s cubic-bezier(0.16,1,0.3,1) 0.9s forwards; }
+  .hero-headline .line:nth-child(2) { animation: headlineReveal 0.9s cubic-bezier(0.16,1,0.3,1) 1.1s forwards; }
+  .hero-headline .line:nth-child(3) { animation: headlineReveal 0.9s cubic-bezier(0.16,1,0.3,1) 1.3s forwards; }
+
+  .hero-headline .accent {
+    background: linear-gradient(135deg, var(--primary-container), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes headlineReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-sub {
+    font-size: 32px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    max-width: 780px;
+    opacity: 0;
+    animation: fadeSlideUp 0.8s ease-out 1.6s forwards;
+  }
+
+  /* ── STAT CARDS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(24px);
+    border-radius: 24px;
+    padding: 44px 40px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+  .stat-card:nth-child(1) { animation: cardReveal 0.8s cubic-bezier(0.16,1,0.3,1) 1.8s forwards; }
+  .stat-card:nth-child(2) { animation: cardReveal 0.8s cubic-bezier(0.16,1,0.3,1) 2.0s forwards; }
+  .stat-card:nth-child(3) { animation: cardReveal 0.8s cubic-bezier(0.16,1,0.3,1) 2.2s forwards; }
+  .stat-card:nth-child(4) { animation: cardReveal 0.8s cubic-bezier(0.16,1,0.3,1) 2.4s forwards; }
+
+  @keyframes cardReveal {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .stat-number {
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--surface) 40%, var(--primary-fixed-dim));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.01em;
+  }
+  .stat-card .glow-accent {
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    top: -40px; right: -40px;
+    background: var(--primary);
+  }
+
+  /* ── FEATURE STRIP ── */
+  .feature-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeSlideUp 0.8s ease-out 2.6s forwards;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 36px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(16px);
+    border-radius: 18px;
+    position: relative;
+  }
+  .feature-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .feature-icon {
+    width: 56px; height: 56px;
+    min-width: 56px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .feature-icon svg { width: 28px; height: 28px; }
+  .feature-text {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--surface);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── BOTTOM CTA ── */
+  .cta-area {
+    text-align: center;
+    opacity: 0;
+    animation: fadeSlideUp 0.8s ease-out 3.0s forwards;
+  }
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 64px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 100px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--on-primary);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 0 80px var(--accent-glow), 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-button::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 40%,
+      rgba(255,255,255,0.12) 50%,
+      transparent 60%
+    );
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(0deg); }
+    100% { transform: translateX(100%) rotate(0deg); }
+  }
+
+  .cta-url {
+    margin-top: 28px;
+    font-size: 24px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DECORATIVE LINES ── */
+  .deco-line {
+    position: absolute;
+    z-index: 5;
+    background: linear-gradient(180deg, transparent, var(--primary-container), transparent);
+    opacity: 0.08;
+  }
+  .deco-line-1 {
+    width: 1px; height: 600px;
+    top: 200px; left: 320px;
+    animation: lineGrow 1.5s ease-out 0.5s both;
+  }
+  .deco-line-2 {
+    width: 1px; height: 400px;
+    top: 500px; right: 250px;
+    animation: lineGrow 1.5s ease-out 0.8s both;
+  }
+  @keyframes lineGrow {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 0.08; }
+  }
+
+  /* ── FLOATING PARTICLES ── */
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--primary-fixed-dim);
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 6;
+    animation: particleFloat 8s ease-in-out infinite;
+  }
+  .particle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+  .particle:nth-child(2) { top: 40%; right: 8%; animation-delay: 2s; }
+  .particle:nth-child(3) { top: 65%; left: 25%; animation-delay: 4s; }
+  .particle:nth-child(4) { bottom: 25%; right: 20%; animation-delay: 1s; }
+  .particle:nth-child(5) { top: 30%; left: 60%; animation-delay: 3s; }
+  .particle:nth-child(6) { bottom: 40%; left: 15%; animation-delay: 5s; }
+  @keyframes particleFloat {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+    20% { opacity: 0.6; }
+    50% { opacity: 0.4; transform: translateY(-40px) scale(1.5); }
+    80% { opacity: 0.6; }
+  }
+
+  /* ── SHARED ANIMATIONS ── */
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE PREVIEW SCALING ── */
+  /* Handled by JS below */
+</style>
+</head>
+<body>
+
+<div class="canvas">
+  <!-- Background layers -->
+  <div class="bg-grid"></div>
+  <div class="bg-gradient-orb orb-1"></div>
+  <div class="bg-gradient-orb orb-2"></div>
+  <div class="bg-gradient-orb orb-3"></div>
+  <div class="noise"></div>
+
+  <!-- Decorative -->
+  <div class="deco-line deco-line-1"></div>
+  <div class="deco-line deco-line-2"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- Content Flow -->
+  <div class="content-flow">
+    <!-- Brand Bar -->
+    <div class="brand-bar">
+      <div class="brand-logo">
+        <div class="logo-text">Facility<span>Connect</span></div>
+      </div>
+      <div class="brand-tag">by Basesite</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Semiconductor Facility Intelligence
+      </div>
+      <h1 class="hero-headline">
+        <span class="line">Your Fab.</span>
+        <span class="line"><span class="accent">Connected.</span></span>
+        <span class="line">Auto-Designed.</span>
+      </h1>
+      <p class="hero-sub">
+        Real-time utility management for
+        semiconductor manufacturing facilities.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="glow-accent"></div>
+        <div class="stat-number">99.9%</div>
+        <div class="stat-label">Uptime Tracking</div>
+      </div>
+      <div class="stat-card">
+        <div class="glow-accent"></div>
+        <div class="stat-number">5x</div>
+        <div class="stat-label">Faster POC Reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="glow-accent"></div>
+        <div class="stat-number">700+</div>
+        <div class="stat-label">Assets Mapped</div>
+      </div>
+      <div class="stat-card">
+        <div class="glow-accent"></div>
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Live Monitoring</div>
+      </div>
+    </div>
+
+    <!-- Feature Strip -->
+    <div class="feature-strip">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <span class="feature-text">Utility Point-of-Connection Management</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <span class="feature-text">Real-Time Power Network Visualization</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <span class="feature-text">Fault Current & Redundancy Analysis</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-area">
+      <a class="cta-button" href="#">
+        Learn More
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <div class="cta-url">basesite.com/facilityconnect</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fitCanvas() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scaleW = vw / 1080;
+    const scaleH = vh / 1920;
+    const scale = Math.min(scaleW, scaleH) * 0.95;
+    document.querySelector('.canvas').style.setProperty('--canvas-scale', scale);
+  }
+  fitCanvas();
+  window.addEventListener('resize', fitCanvas);
+</script>
+</body>
+</html>

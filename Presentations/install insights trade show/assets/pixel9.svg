@@ -1,0 +1,2179 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="780"
+   height="1540"
+   viewBox="0 0 780 1540"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="pixel 9"
+   version="1.1"
+   id="svg82"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     inkscape:document-units="px"
+     units="px"
+     pagecolor="#F5F5F5"
+     id="namedview1"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.6809886"
+     inkscape:cx="201.91234"
+     inkscape:cy="533.04857"
+     inkscape:window-width="1515"
+     inkscape:window-height="779"
+     inkscape:window-x="0"
+     inkscape:window-y="44"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer-phone" />
+  <defs
+     id="defs2">
+    <!-- Inkscape 1.2 compatible shadow using feGaussianBlur + feOffset + feMerge -->
+    <filter
+       id="phoneShadow"
+       x="-0.12650073"
+       y="-0.059807956"
+       width="1.2827233"
+       height="1.1465021">
+      <feGaussianBlur
+         in="SourceAlpha"
+         stdDeviation="18"
+         result="blur"
+         id="feGaussianBlur1" />
+      <feOffset
+         in="blur"
+         dx="10"
+         dy="20"
+         result="offsetBlur"
+         id="feOffset1" />
+      <feFlood
+         flood-color="#000000"
+         flood-opacity="0.4"
+         result="color"
+         id="feFlood1" />
+      <feComposite
+         in="color"
+         in2="offsetBlur"
+         operator="in"
+         result="shadow"
+         id="feComposite1" />
+      <feMerge
+         id="feMerge2">
+        <feMergeNode
+           in="shadow"
+           id="feMergeNode1" />
+        <feMergeNode
+           in="SourceGraphic"
+           id="feMergeNode2" />
+      </feMerge>
+    </filter>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath82">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect83"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath83">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect84"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath84">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect85"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath85">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect86"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath86">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect87"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath87">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect88"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath88">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect89"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath89">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect90"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath90">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect91"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath91">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect92"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath92">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect93"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath93">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect94"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath94">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect95"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath95">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect96"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath96">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect97"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath97">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect98"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath98">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect99"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath99">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect100"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath100">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect101"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath101">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect102"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath102">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect103"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath103">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect104"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath104">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect105"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath105">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect106"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath106">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect107"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath107">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect108"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath108">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect109"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath109">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect110"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath110">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect111"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath111">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect112"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath112">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect113"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath113">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect114"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath114">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect115"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath115">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect116"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath116">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect117"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath117">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect118"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath118">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect119"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath119">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect120"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath120">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect121"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath121">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect122"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath122">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect123"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath123">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect124"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath124">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect125"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath125">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect126"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath126">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect127"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath127">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect128"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath128">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect129"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath129">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect130"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath130">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect131"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath131">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect132"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath132">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect133"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath133">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect134"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath134">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect135"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath135">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect136"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath136">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect137"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath137">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect138"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath138">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect139"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath139">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect140"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath140">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect141"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath141">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect142"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath142">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect143"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath143">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect144"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath144">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect145"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath145">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect146"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath146">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect147"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath147">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect148"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath148">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect149"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath149">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect150"
+         style="stroke-width:1" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath150">
+      <rect
+         x="10"
+         y="20"
+         width="320"
+         height="680"
+         rx="26"
+         id="rect151"
+         style="stroke-width:1" />
+    </clipPath>
+  </defs>
+  <!-- Light background -->
+  <rect
+     width="780"
+     height="1540"
+     fill="#F5F5F5"
+     id="rect2" />
+  <!-- Phone group, rotated -12 degrees -->
+  <g
+     transform="translate(50, 50) scale(2.0)"
+     inkscape:label="Pixel 9 Phone"
+     inkscape:groupmode="layer"
+     id="layer-phone">
+    <!-- PHONE BODY with shadow -->
+    <g
+       filter="url(#phoneShadow)"
+       id="g16">
+      <!-- Main body -->
+      <rect
+         x="0"
+         y="0"
+         width="340"
+         height="720"
+         rx="36"
+         fill="#1A1A1A"
+         id="rect3" />
+      <!-- Subtle metallic edge highlights -->
+      <rect
+         x="0.5"
+         y="0.5"
+         width="339"
+         height="719"
+         rx="36"
+         fill="none"
+         stroke="#444"
+         stroke-width="1"
+         opacity="0.3"
+         id="rect4" />
+      <!-- Inner bevel -->
+      <rect
+         x="1.5"
+         y="1.5"
+         width="337"
+         height="717"
+         rx="35"
+         fill="none"
+         stroke="#222"
+         stroke-width="0.5"
+         id="rect5" />
+      <!-- Power button right -->
+      <rect
+         x="338.5"
+         y="180"
+         width="3"
+         height="45"
+         rx="1.5"
+         fill="#2A2A2A"
+         stroke="#444"
+         stroke-width="0.3"
+         id="rect6" />
+      <!-- Volume buttons -->
+      <rect
+         x="338.5"
+         y="250"
+         width="3"
+         height="30"
+         rx="1.5"
+         fill="#2A2A2A"
+         stroke="#444"
+         stroke-width="0.3"
+         id="rect7" />
+      <rect
+         x="338.5"
+         y="288"
+         width="3"
+         height="30"
+         rx="1.5"
+         fill="#2A2A2A"
+         stroke="#444"
+         stroke-width="0.3"
+         id="rect8" />
+      <!-- Left edge highlight -->
+      <rect
+         x="0"
+         y="50"
+         width="1.5"
+         height="620"
+         rx="0.75"
+         fill="#555"
+         opacity="0.2"
+         id="rect9" />
+      <!-- Camera visor bar (Pixel 9 signature) -->
+      <rect
+         x="50"
+         y="-5"
+         width="240"
+         height="10"
+         rx="5"
+         fill="#222"
+         stroke="#333"
+         stroke-width="0.5"
+         id="rect10" />
+      <!-- Camera lenses -->
+      <circle
+         cx="138.0"
+         cy="0"
+         r="9"
+         fill="#0a0a0a"
+         stroke="#444"
+         stroke-width="0.8"
+         id="circle10" />
+      <circle
+         cx="138.0"
+         cy="0"
+         r="5"
+         fill="#0e0e2e"
+         id="circle11" />
+      <circle
+         cx="138.0"
+         cy="0"
+         r="2.5"
+         fill="#1a1a4a"
+         opacity="0.6"
+         id="circle12" />
+      <circle
+         cx="202.0"
+         cy="0"
+         r="9"
+         fill="#0a0a0a"
+         stroke="#444"
+         stroke-width="0.8"
+         id="circle13" />
+      <circle
+         cx="202.0"
+         cy="0"
+         r="5"
+         fill="#0e0e2e"
+         id="circle14" />
+      <circle
+         cx="202.0"
+         cy="0"
+         r="2.5"
+         fill="#1a1a4a"
+         opacity="0.6"
+         id="circle15" />
+      <!-- Flash LED -->
+      <circle
+         cx="238.0"
+         cy="0"
+         r="3.5"
+         fill="#2a2a1a"
+         stroke="#555"
+         stroke-width="0.4"
+         id="circle16" />
+    </g>
+    <!-- SCREEN CONTENTS -->
+    <rect
+       x="10"
+       y="20"
+       width="320"
+       height="680"
+       fill="#ffffff"
+       id="rect16"
+       clip-path="url(#clipPath150)" />
+    <rect
+       x="10"
+       y="20"
+       width="320"
+       height="22"
+       fill="#ffffff"
+       id="rect17"
+       clip-path="url(#clipPath149)" />
+    <circle
+       cx="170"
+       cy="29"
+       r="4.5"
+       fill="#111111"
+       id="circle17"
+       clip-path="url(#clipPath148)" />
+    <text
+       x="20"
+       y="34"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       font-weight="600"
+       fill="#111827"
+       id="text17">9:41</text>
+    <rect
+       x="300"
+       y="26"
+       width="16"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#111827"
+       stroke-width="0.7"
+       id="rect18"
+       clip-path="url(#clipPath147)" />
+    <rect
+       x="302"
+       y="28"
+       width="10"
+       height="4"
+       rx="0.80000001"
+       fill="#10b981"
+       id="rect19"
+       clip-path="url(#clipPath146)" />
+    <rect
+       x="317"
+       y="28.5"
+       width="2"
+       height="3"
+       rx="0.5"
+       fill="#111827"
+       id="rect20"
+       clip-path="url(#clipPath145)" />
+    <text
+       x="47.328865"
+       y="52.797321"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#374151"
+       id="text24">Basesite Demo</text>
+    <rect
+       x="111"
+       y="48"
+       width="8"
+       height="8"
+       rx="4"
+       fill="#f59e0b"
+       opacity="0.3"
+       id="rect24"
+       clip-path="url(#clipPath140)"
+       transform="translate(-6,-1)" />
+    <text
+       x="126"
+       y="56"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#9ca3af"
+       id="text25">›</text>
+    <text
+       x="129"
+       y="53"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       font-weight="600"
+       fill="#111827"
+       id="text26">Demo 5</text>
+    <circle
+       cx="300"
+       cy="52"
+       r="3.5"
+       fill="#10b981"
+       id="circle26"
+       clip-path="url(#clipPath139)" />
+    <circle
+       cx="315"
+       cy="52"
+       r="10"
+       fill="#6366f1"
+       id="circle27"
+       clip-path="url(#clipPath138)" />
+    <text
+       x="315"
+       y="55.5"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       font-weight="600"
+       fill="#ffffff"
+       id="text27">BC</text>
+    <text
+       x="22"
+       y="74"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="16px"
+       font-weight="600"
+       fill="#111827"
+       id="text28">Schedule</text>
+    <text
+       x="22"
+       y="89"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#6b7280"
+       id="text29">Work Breakdown Structure and activities</text>
+    <rect
+       x="22"
+       y="104"
+       width="72"
+       height="20"
+       rx="10"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.5"
+       id="rect29"
+       clip-path="url(#clipPath137)" />
+    <text
+       x="34"
+       y="117"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#111827"
+       id="text30">All statuses ▾</text>
+    <rect
+       x="102"
+       y="104"
+       width="68"
+       height="20"
+       rx="10"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.5"
+       id="rect30"
+       clip-path="url(#clipPath136)" />
+    <text
+       x="114"
+       y="117"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#111827"
+       id="text31">All sources ▾</text>
+    <rect
+       x="22"
+       y="132"
+       width="192.39999"
+       height="22"
+       rx="6"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.5"
+       id="rect31"
+       clip-path="url(#clipPath135)" />
+    <circle
+       cx="34"
+       cy="143"
+       r="4.5"
+       fill="none"
+       stroke="#9ca3af"
+       stroke-width="1"
+       id="circle31"
+       clip-path="url(#clipPath134)" />
+    <line
+       x1="37.5"
+       y1="146.5"
+       x2="40"
+       y2="149"
+       stroke="#9ca3af"
+       stroke-width="1"
+       stroke-linecap="round"
+       id="line31"
+       clip-path="url(#clipPath133)" />
+    <text
+       x="46"
+       y="146"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#9ca3af"
+       id="text32">Search activities...</text>
+    <rect
+       x="22"
+       y="157"
+       width="10"
+       height="10"
+       rx="1.5"
+       fill="none"
+       stroke="#6b7280"
+       stroke-width="0.8"
+       id="rect32"
+       clip-path="url(#clipPath132)" />
+    <line
+       x1="24.5"
+       y1="156"
+       x2="24.5"
+       y2="158.5"
+       stroke="#6b7280"
+       stroke-width="0.8"
+       stroke-linecap="round"
+       id="line32"
+       clip-path="url(#clipPath131)" />
+    <line
+       x1="29.5"
+       y1="156"
+       x2="29.5"
+       y2="158.5"
+       stroke="#6b7280"
+       stroke-width="0.8"
+       stroke-linecap="round"
+       id="line33"
+       clip-path="url(#clipPath130)" />
+    <text
+       x="38"
+       y="167"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="8px"
+       font-weight="600"
+       fill="#374151"
+       letter-spacing="0.5"
+       id="text33">WBS TREE</text>
+    <rect
+       x="10"
+       y="178"
+       width="320"
+       height="25"
+       fill="#ffffff"
+       id="rect33"
+       clip-path="url(#clipPath129)" />
+    <line
+       x1="10"
+       y1="178"
+       x2="330"
+       y2="178"
+       stroke="#e5e7eb"
+       stroke-width="0.5"
+       id="line34"
+       clip-path="url(#clipPath128)" />
+    <text
+       x="24"
+       y="193"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="6px"
+       fill="#6b7280"
+       id="text34">▾</text>
+    <text
+       x="36"
+       y="194"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="8px"
+       font-weight="600"
+       fill="#111827"
+       id="text35">Mechanical/Electrical Systems</text>
+    <rect
+       x="250"
+       y="186"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect35"
+       clip-path="url(#clipPath127)" />
+    <rect
+       x="264"
+       y="188"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect36"
+       clip-path="url(#clipPath126)" />
+    <text
+       x="314"
+       y="194"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text36">0%</text>
+    <line
+       x1="10"
+       y1="203"
+       x2="330"
+       y2="203"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line36"
+       clip-path="url(#clipPath125)" />
+    <text
+       x="46"
+       y="218"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text37">HVAC</text>
+    <rect
+       x="250"
+       y="211"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect37"
+       clip-path="url(#clipPath124)" />
+    <rect
+       x="264"
+       y="213"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect38"
+       clip-path="url(#clipPath123)" />
+    <text
+       x="314"
+       y="219"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text38">0%</text>
+    <line
+       x1="10"
+       y1="228"
+       x2="330"
+       y2="228"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line38"
+       clip-path="url(#clipPath122)" />
+    <text
+       x="46"
+       y="243"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text39">Elevator</text>
+    <rect
+       x="250"
+       y="236"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect39"
+       clip-path="url(#clipPath121)" />
+    <rect
+       x="264"
+       y="238"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect40"
+       clip-path="url(#clipPath120)" />
+    <text
+       x="314"
+       y="244"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text40">0%</text>
+    <line
+       x1="10"
+       y1="253"
+       x2="330"
+       y2="253"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line40"
+       clip-path="url(#clipPath119)" />
+    <text
+       x="46"
+       y="268"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text41">Plumbing and Electrical</text>
+    <rect
+       x="250"
+       y="261"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect41"
+       clip-path="url(#clipPath118)" />
+    <rect
+       x="264"
+       y="263"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect42"
+       clip-path="url(#clipPath117)" />
+    <text
+       x="314"
+       y="269"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text42">0%</text>
+    <line
+       x1="10"
+       y1="278"
+       x2="330"
+       y2="278"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line42"
+       clip-path="url(#clipPath116)" />
+    <text
+       x="52"
+       y="293"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text43">Rough In Complete</text>
+    <rect
+       x="224"
+       y="285"
+       width="44"
+       height="13"
+       rx="5"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.4"
+       id="rect43"
+       clip-path="url(#clipPath115)" />
+    <text
+       x="246"
+       y="294"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       fill="#6b7280"
+       id="text44">Not Started</text>
+    <text
+       x="314"
+       y="294"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text45">0%</text>
+    <line
+       x1="10"
+       y1="303"
+       x2="330"
+       y2="303"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line45"
+       clip-path="url(#clipPath114)" />
+    <text
+       x="52"
+       y="318"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text46">Rough-In Phase Begins</text>
+    <rect
+       x="224"
+       y="310"
+       width="44"
+       height="13"
+       rx="5"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.4"
+       id="rect46"
+       clip-path="url(#clipPath113)" />
+    <text
+       x="246"
+       y="319"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       fill="#6b7280"
+       id="text47">Not Started</text>
+    <text
+       x="314"
+       y="319"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text48">0%</text>
+    <rect
+       x="10"
+       y="328"
+       width="320"
+       height="25"
+       fill="#ffffff"
+       id="rect48"
+       clip-path="url(#clipPath112)" />
+    <line
+       x1="10"
+       y1="328"
+       x2="330"
+       y2="328"
+       stroke="#e5e7eb"
+       stroke-width="0.5"
+       id="line48"
+       clip-path="url(#clipPath111)" />
+    <text
+       x="24"
+       y="343"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="6px"
+       fill="#6b7280"
+       id="text49">▾</text>
+    <text
+       x="36"
+       y="344"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="8px"
+       font-weight="600"
+       fill="#111827"
+       id="text50">Exterior Finishes</text>
+    <rect
+       x="250"
+       y="336"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect50"
+       clip-path="url(#clipPath110)" />
+    <rect
+       x="264"
+       y="338"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect51"
+       clip-path="url(#clipPath109)" />
+    <text
+       x="314"
+       y="344"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text51">0%</text>
+    <line
+       x1="10"
+       y1="353"
+       x2="330"
+       y2="353"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line51"
+       clip-path="url(#clipPath108)" />
+    <text
+       x="46"
+       y="368"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text52">Doors and Windows</text>
+    <rect
+       x="250"
+       y="361"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect52"
+       clip-path="url(#clipPath107)" />
+    <rect
+       x="264"
+       y="363"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect53"
+       clip-path="url(#clipPath106)" />
+    <text
+       x="314"
+       y="369"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text53">0%</text>
+    <line
+       x1="10"
+       y1="378"
+       x2="330"
+       y2="378"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line53"
+       clip-path="url(#clipPath105)" />
+    <text
+       x="46"
+       y="393"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text54">Roof</text>
+    <rect
+       x="250"
+       y="386"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect54"
+       clip-path="url(#clipPath104)" />
+    <rect
+       x="264"
+       y="388"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect55"
+       clip-path="url(#clipPath103)" />
+    <text
+       x="314"
+       y="394"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text55">0%</text>
+    <line
+       x1="10"
+       y1="403"
+       x2="330"
+       y2="403"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line55"
+       clip-path="url(#clipPath102)" />
+    <text
+       x="46"
+       y="418"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text56">Brick</text>
+    <rect
+       x="250"
+       y="411"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect56"
+       clip-path="url(#clipPath101)" />
+    <rect
+       x="264"
+       y="413"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect57"
+       clip-path="url(#clipPath100)" />
+    <text
+       x="314"
+       y="419"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text57">0%</text>
+    <line
+       x1="10"
+       y1="428"
+       x2="330"
+       y2="428"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line57"
+       clip-path="url(#clipPath99)" />
+    <text
+       x="52"
+       y="443"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text58">Building Enclosed</text>
+    <rect
+       x="224"
+       y="435"
+       width="44"
+       height="13"
+       rx="5"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.4"
+       id="rect58"
+       clip-path="url(#clipPath98)" />
+    <text
+       x="246"
+       y="444"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       fill="#6b7280"
+       id="text59">Not Started</text>
+    <text
+       x="314"
+       y="444"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text60">0%</text>
+    <line
+       x1="10"
+       y1="453"
+       x2="330"
+       y2="453"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line60"
+       clip-path="url(#clipPath97)" />
+    <text
+       x="52"
+       y="468"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text61">Close-In Phase Begins</text>
+    <rect
+       x="224"
+       y="460"
+       width="44"
+       height="13"
+       rx="5"
+       fill="#f3f4f6"
+       stroke="#d1d5db"
+       stroke-width="0.4"
+       id="rect61"
+       clip-path="url(#clipPath96)" />
+    <text
+       x="246"
+       y="469"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       fill="#6b7280"
+       id="text62">Not Started</text>
+    <text
+       x="314"
+       y="469"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text63">0%</text>
+    <rect
+       x="10"
+       y="478"
+       width="320"
+       height="25"
+       fill="#ffffff"
+       id="rect63"
+       clip-path="url(#clipPath95)" />
+    <line
+       x1="10"
+       y1="478"
+       x2="330"
+       y2="478"
+       stroke="#e5e7eb"
+       stroke-width="0.5"
+       id="line63"
+       clip-path="url(#clipPath94)" />
+    <text
+       x="24"
+       y="493"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="6px"
+       fill="#6b7280"
+       id="text64">▾</text>
+    <text
+       x="36"
+       y="494"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="8px"
+       font-weight="600"
+       fill="#111827"
+       id="text65">Interior Finishes</text>
+    <rect
+       x="250"
+       y="486"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect65"
+       clip-path="url(#clipPath93)" />
+    <rect
+       x="264"
+       y="488"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect66"
+       clip-path="url(#clipPath92)" />
+    <text
+       x="314"
+       y="494"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text66">0%</text>
+    <line
+       x1="10"
+       y1="503"
+       x2="330"
+       y2="503"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line66"
+       clip-path="url(#clipPath91)" />
+    <text
+       x="46"
+       y="518"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text67">Plumbing and Lighting Fixtures</text>
+    <rect
+       x="250"
+       y="511"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect67"
+       clip-path="url(#clipPath90)" />
+    <rect
+       x="264"
+       y="513"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect68"
+       clip-path="url(#clipPath89)" />
+    <text
+       x="314"
+       y="519"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#9ca3af"
+       id="text68">0%</text>
+    <line
+       x1="10"
+       y1="528"
+       x2="330"
+       y2="528"
+       stroke="#e5e7eb"
+       stroke-width="0.3"
+       id="line68"
+       clip-path="url(#clipPath88)" />
+    <text
+       x="46"
+       y="543"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7.5px"
+       fill="#374151"
+       id="text69">Floor and Carpeting</text>
+    <rect
+       x="250"
+       y="536"
+       width="8"
+       height="8"
+       rx="1.5"
+       fill="none"
+       stroke="#d1d5db"
+       stroke-width="0.6"
+       stroke-dasharray="2, 1"
+       id="rect69"
+       clip-path="url(#clipPath87)" />
+    <rect
+       x="264"
+       y="538"
+       width="36"
+       height="5"
+       rx="2.5"
+       fill="#e5e7eb"
+       id="rect70"
+       clip-path="url(#clipPath86)" />
+    <rect
+       x="264"
+       y="538"
+       width="1.08"
+       height="5"
+       rx="2.5"
+       fill="#f59e0b"
+       id="rect71"
+       clip-path="url(#clipPath85)" />
+    <text
+       x="314"
+       y="544"
+       text-anchor="end"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="7px"
+       fill="#374151"
+       id="text71">3%</text>
+    <rect
+       x="10"
+       y="664"
+       width="320"
+       height="36"
+       fill="#ffffff"
+       id="rect72"
+       clip-path="url(#clipPath84)" />
+    <line
+       x1="10"
+       y1="664"
+       x2="330"
+       y2="664"
+       stroke="#e5e7eb"
+       stroke-width="0.5"
+       id="line72"
+       clip-path="url(#clipPath83)" />
+    <text
+       x="42"
+       y="680"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="11px"
+       fill="#9ca3af"
+       id="text72">⌂</text>
+    <text
+       x="42"
+       y="692"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       font-weight="400"
+       fill="#9ca3af"
+       id="text73">Home</text>
+    <text
+       x="106"
+       y="680"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="11px"
+       fill="#9ca3af"
+       id="text74">☐</text>
+    <text
+       x="106"
+       y="692"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       font-weight="400"
+       fill="#9ca3af"
+       id="text75">Drawings</text>
+    <text
+       x="170"
+       y="680"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="11px"
+       fill="#6366f1"
+       id="text76">▦</text>
+    <text
+       x="170"
+       y="692"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       font-weight="600"
+       fill="#6366f1"
+       id="text77">Schedule</text>
+    <text
+       x="234"
+       y="680"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="11px"
+       fill="#9ca3af"
+       id="text78">♟</text>
+    <text
+       x="234"
+       y="692"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       font-weight="400"
+       fill="#9ca3af"
+       id="text79">Members</text>
+    <text
+       x="298"
+       y="680"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="11px"
+       fill="#9ca3af"
+       id="text80">⚙</text>
+    <text
+       x="298"
+       y="692"
+       text-anchor="middle"
+       font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+       font-size="5.5px"
+       font-weight="400"
+       fill="#9ca3af"
+       id="text81">Settings</text>
+    <rect
+       x="140"
+       y="694"
+       width="60"
+       height="3"
+       rx="1.5"
+       fill="#111827"
+       opacity="0.15"
+       id="rect81"
+       clip-path="url(#clipPath82)" />
+    <!-- Screen bezel inner edge -->
+    <rect
+       x="10"
+       y="20"
+       width="320"
+       height="680"
+       rx="26"
+       fill="none"
+       stroke="#000"
+       stroke-width="1"
+       opacity="0.2"
+       id="rect82" />
+    <g
+       id="g8"
+       transform="matrix(0.20137516,0,0,0.19492965,19.055519,33.71991)"
+       style="fill:#2900cc;fill-opacity:1">
+      <path
+         id="path1-5-4"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.61"
+         d="m 66.768927,70.732906 c -1.804793,0 -3.497576,0.433285 -5.003626,1.269895 1.292479,1.357064 2.401506,3.022039 3.282417,4.977711 a 6.0334106,6.0334106 0 0 1 1.748763,-0.258639 6.0334106,6.0334106 0 0 1 6.033781,6.032194 6.0334106,6.0334106 0 0 1 -5.487565,6.009758 c 5.62e-4,0.08907 0,0.178758 0,0.268894 0,7.436266 -2.290934,16.012621 -5.115585,23.761721 2.430343,5.3504 4.541815,9.02846 4.541815,9.02846 0,0 11.726671,-20.43612 11.726671,-35.033498 0,-10.218204 -5.099043,-16.056547 -11.726671,-16.056547 z m -9.886539,6.738613 c -1.170536,2.483964 -1.840184,5.612945 -1.840184,9.317939 0,1.321577 0.09476,2.690829 0.27042,4.088664 a 8.0147773,8.0147773 0 0 0 4.507296,-7.207291 8.0147773,8.0147773 0 0 0 -2.937686,-6.199312 z" />
+      <circle
+         cx="48.596443"
+         cy="57.727844"
+         fill="#5b4fe8"
+         id="circle1-90"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.882172"
+         r="8.8216934" />
+      <path
+         id="path1-2"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.737288"
+         d="m 47.98462,69.537325 c -8.010557,0 -14.173093,7.057328 -14.173093,19.407704 0,17.643381 14.173093,42.344131 14.173093,42.344131 0,0 14.173402,-24.70075 14.173402,-42.344131 0,-12.350376 -6.162537,-19.407704 -14.173402,-19.407704 z m 0.03584,7.238274 a 7.2923803,7.2923803 0 0 1 7.293486,7.291691 7.2923803,7.2923803 0 0 1 -7.293486,7.293393 7.2923803,7.2923803 0 0 1 -7.291692,-7.293393 7.2923803,7.2923803 0 0 1 7.291692,-7.291691 z" />
+      <circle
+         cx="66.7686"
+         cy="61.974228"
+         fill="#5b4fe8"
+         id="circle1-9-0"
+         style="fill:#2900cc;fill-opacity:1;stroke-width:0.729871"
+         r="7.2987003" />
+    </g>
+  </g>
+</svg>

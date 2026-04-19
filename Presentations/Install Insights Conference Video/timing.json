@@ -1,0 +1,53 @@
+{
+  "cycleDuration": 64,
+  "screens": [
+    {
+      "id": "screen-1",
+      "label": "Hero headline",
+      "start": 0,
+      "end": 5
+    },
+    {
+      "id": "video-1",
+      "label": "Video",
+      "start": 5,
+      "end": 20
+    },
+    {
+      "id": "screen-2",
+      "label": "Feature cards",
+      "start": 20,
+      "end": 23
+    },
+    {
+      "id": "video-2",
+      "label": "Video",
+      "start": 23,
+      "end": 31
+    },
+    {
+      "id": "screen-3",
+      "label": "Process flow",
+      "start": 31,
+      "end": 38
+    },
+    {
+      "id": "video-3",
+      "label": "Video",
+      "start": 38,
+      "end": 46
+    },
+    {
+      "id": "screen-4",
+      "label": "Closing tagline",
+      "start": 46,
+      "end": 53
+    },
+    {
+      "id": "video-4",
+      "label": "Video (closing)",
+      "start": 53,
+      "end": 64
+    }
+  ]
+}

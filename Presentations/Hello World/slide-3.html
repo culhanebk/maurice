@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello World — Many Languages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+  .lang-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .lang-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+  }
+  .lang-name {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.6rem;
+  }
+  .lang-code {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--foreground);
+    background: #f4f5f8;
+    border-radius: 0.4rem;
+    padding: 0.75rem 1rem;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  @media (max-width: 768px) {
+    .lang-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide slide-alt">
+  <div class="slide-inner">
+    <div class="fade-up d1">
+      <span class="section-eyebrow">Across Every Language</span>
+    </div>
+    <h2 class="section-title fade-up d2">One Idea, Many Voices</h2>
+    <div class="divider fade-up d3"></div>
+    <p class="section-subtitle fade-up d3">
+      No matter the syntax, the sentiment is always the same. Here is how "Hello, World" looks in six different languages.
+    </p>
+
+    <div class="lang-grid">
+      <div class="lang-card fade-up d3">
+        <div class="lang-name">Python</div>
+        <div class="lang-code">print("Hello, World!")</div>
+      </div>
+      <div class="lang-card fade-up d3">
+        <div class="lang-name">JavaScript</div>
+        <div class="lang-code">console.log("Hello, World!");</div>
+      </div>
+      <div class="lang-card fade-up d4">
+        <div class="lang-name">C</div>
+        <div class="lang-code">printf("Hello, World!\n");</div>
+      </div>
+      <div class="lang-card fade-up d4">
+        <div class="lang-name">Rust</div>
+        <div class="lang-code">println!("Hello, World!");</div>
+      </div>
+      <div class="lang-card fade-up d5">
+        <div class="lang-name">Go</div>
+        <div class="lang-code">fmt.Println("Hello, World!")</div>
+      </div>
+      <div class="lang-card fade-up d5">
+        <div class="lang-name">Swift</div>
+        <div class="lang-code">print("Hello, World!")</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Navigation -->
+<nav class="slide-nav" id="slideNav"></nav>
+<script src="nav.js"></script>
+
+</body>
+</html>

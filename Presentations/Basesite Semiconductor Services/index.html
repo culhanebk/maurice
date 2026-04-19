@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basesite — Digital Transformation for Semiconductor Fabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* --- Light Mode (default) --- */
+    --primary: 255 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-container: 249 74% 54%;
+    --primary-fixed-dim: 254 91% 85%;
+    --secondary: 0 9% 96%;
+    --secondary-foreground: 180 2% 18%;
+    --background: 20 20% 98%;
+    --foreground: 180 2% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 180 2% 11%;
+    --muted: 0 9% 96%;
+    --muted-foreground: 180 2% 38%;
+    --accent: 254 100% 96%;
+    --accent-foreground: 255 100% 40%;
+    --border: 248 12% 58%;
+    --surface-low: 0 9% 96%;
+    --surface-lowest: 0 0% 100%;
+    --surface-high: 0 7% 92%;
+    --surface-highest: 0 6% 90%;
+    --outline-variant: 248 12% 58%;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-container)));
+    --radius: 1rem;
+    --radius-lg: 1rem;
+    --radius-md: 0.75rem;
+    --radius-sm: 0.5rem;
+    --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* --- Dark Mode --- */
+  .slide-dark {
+    --primary: 254 91% 78%;
+    --primary-foreground: 240 18% 7%;
+    --primary-container: 249 74% 64%;
+    --background: 240 18% 7%;
+    --foreground: 20 20% 98%;
+    --card: 240 16% 10%;
+    --card-foreground: 20 20% 98%;
+    --muted: 240 12% 14%;
+    --muted-foreground: 240 8% 68%;
+    --accent: 247 38% 19%;
+    --accent-foreground: 254 91% 85%;
+    --border: 246 12% 50%;
+    --surface-low: 240 14% 12%;
+    --surface-lowest: 240 12% 16%;
+    --surface-high: 240 12% 18%;
+    --surface-highest: 240 12% 22%;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: hsl(var(--foreground));
+    background: hsl(var(--background));
+    overflow-x: hidden;
+  }
+
+  /* ── Typography ── */
+  .display-hero {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 8vw, 6.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  .heading-xl {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .heading-lg {
+    font-family: var(--font-heading);
+    font-size: clamp(1.875rem, 4vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+  .heading-md {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .body-lg {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 2;
+  }
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* ── Component Patterns ── */
+  .glass-panel {
+    background: hsl(var(--background) / 0.72);
+    border: 1px solid hsl(var(--outline-variant) / 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.06);
+    border-radius: 2rem;
+  }
+  .surface-panel {
+    background: hsl(var(--surface-lowest));
+    border-radius: 2rem;
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.05);
+  }
+  .architect-stat {
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.04), hsl(var(--surface-lowest)));
+    padding: 2rem;
+  }
+  .gradient-text {
+    background-image: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── SLIDE LOGO ── */
+  .slide-logo { display: block; margin-bottom: 2rem; }
+  .slide-logo svg { height: 16px; width: auto; color: hsl(var(--foreground)); }
+
+  /* ── SLIDE SYSTEM ── */
+  .slide {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 2.5rem;
+    scroll-snap-align: start;
+    position: relative;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  .slide-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+  }
+
+  /* ── SLIDE 1: TITLE / HERO ── */
+  #slide-1 {
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+  }
+  #slide-1::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.08) 1px, transparent 1px);
+    background-size: 72px 72px;
+    pointer-events: none;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 50%, hsl(var(--primary) / 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, hsl(var(--primary-container) / 0.1) 0%, transparent 60%);
+  }
+  .hero-line {
+    position: absolute; left: 0; right: 0; z-index: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--primary)) 30%, hsl(var(--primary-container)) 60%, transparent 100%);
+    animation: lineSlide 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hero-line:nth-child(2) { top: 38%; animation-delay: 0s; opacity: 0.7; }
+  .hero-line:nth-child(3) { top: 62%; animation-delay: 3s; opacity: 0.4; }
+  @keyframes lineSlide {
+    0%, 100% { opacity: 0; transform: scaleX(0.3) translateX(-20%); }
+    30%, 70% { opacity: 0.8; transform: scaleX(1) translateX(0); }
+  }
+  #slide-1 .slide-inner { position: relative; z-index: 1; }
+
+  /* ── SLIDE 2: WHO WE ARE ── */
+  .section-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: hsl(var(--accent-foreground));
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-heading); font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    color: hsl(var(--foreground));
+    margin-bottom: 1.2rem;
+  }
+  .section-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem; line-height: 1.75; color: hsl(var(--muted-foreground));
+    max-width: 640px;
+  }
+  .divider { width: 48px; height: 3px; background: hsl(var(--primary)); border-radius: 2px; margin: 1.5rem 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem; font-weight: 600; color: hsl(var(--accent-foreground));
+    background: hsl(var(--accent)); border: 1px solid hsl(var(--primary) / 0.2);
+    padding: 0.3rem 0.8rem; border-radius: 2rem; margin-bottom: 2rem;
+  }
+  .value-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .value-list li {
+    display: flex; align-items: flex-start; gap: 0.9rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem; line-height: 1.6; color: hsl(var(--foreground));
+  }
+  .check-icon {
+    flex-shrink: 0; width: 22px; height: 22px;
+    background: hsl(var(--primary) / 0.1); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .check-icon svg { width: 12px; height: 12px; stroke: hsl(var(--primary)); }
+
+  /* Architect stat cards (dark metric cards) */
+  .metric-card {
+    border-radius: 1.5rem;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border) / 0.15);
+    padding: 2.5rem;
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.06);
+    position: relative; overflow: hidden;
+  }
+  .metric-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .metric-card-num {
+    font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800;
+    line-height: 1.2; margin-bottom: 0.4rem;
+  }
+  .metric-card-desc {
+    font-family: var(--font-body);
+    font-size: 1rem; color: hsl(var(--muted-foreground)); margin-top: 0.8rem; line-height: 1.6;
+  }
+
+  /* ── SLIDE 3: TEAM ── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .team-card {
+    background: hsl(var(--surface-lowest));
+    border: 1px solid hsl(var(--border) / 0.15);
+    border-radius: 1.5rem;
+    padding: 1.6rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .team-card:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 32px 64px hsl(var(--primary) / 0.1);
+    transform: translateY(-2px);
+  }
+  .team-card--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.4rem;
+    align-items: center;
+    padding: 2rem 2rem;
+    border-color: hsl(var(--primary) / 0.3);
+    border-width: 1.5px;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.03) 0%, hsl(var(--surface-lowest)) 100%);
+  }
+  .team-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .team-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px hsl(var(--foreground) / 0.13), 0 0 0 2px hsl(var(--primary) / 0.12);
+  }
+  .team-card--featured .team-avatar { width: 56px; height: 56px; }
+  .team-card--featured .team-avatar img {
+    box-shadow: 0 3px 12px hsl(var(--foreground) / 0.16), 0 0 0 2.5px hsl(var(--primary) / 0.18);
+  }
+  .team-card-header { display: flex; align-items: center; gap: 0.8rem; }
+  .team-name {
+    font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700;
+    color: hsl(var(--foreground)); line-height: 1.2;
+  }
+  .team-title {
+    font-size: 0.75rem; font-weight: 600; color: hsl(var(--accent-foreground));
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .team-tagline {
+    font-family: var(--font-body);
+    font-size: 0.8rem; line-height: 1.55; font-style: italic;
+    margin-top: 0.15rem;
+  }
+  .team-tagline-former { color: hsl(var(--muted-foreground)); }
+  .team-tagline-now { color: hsl(var(--accent-foreground)); font-weight: 600; font-style: normal; }
+  .team-card--featured .team-tagline { font-size: 0.84rem; }
+  .team-bio {
+    font-family: var(--font-body);
+    font-size: 0.82rem; line-height: 1.6; color: hsl(var(--muted-foreground));
+  }
+  .team-card--featured .team-name { font-size: 1.1rem; }
+  .team-card--featured .team-bio { font-size: 0.88rem; }
+
+  /* ── SLIDE 4: WHY BASESITE ── */
+  .feature-card {
+    background: hsl(var(--surface-lowest));
+    border: 1px solid hsl(var(--border) / 0.15);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.05);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .feature-card:hover {
+    box-shadow: 0 32px 64px hsl(var(--primary) / 0.1);
+    transform: translateY(-3px);
+  }
+  .feature-icon {
+    width: 44px; height: 44px;
+    background: hsl(var(--primary) / 0.1); border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .feature-icon svg { width: 22px; height: 22px; stroke: hsl(var(--primary)); stroke-width: 1.8; fill: none; }
+  .feature-title {
+    font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700;
+    color: hsl(var(--foreground)); margin-bottom: 0.6rem;
+  }
+  .feature-desc { font-family: var(--font-body); font-size: 0.9rem; line-height: 1.65; color: hsl(var(--muted-foreground)); }
+
+  /* ── SLIDE 5: PRODUCTS ── */
+  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .product-card {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border) / 0.15);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.06);
+    transition: border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .product-card:hover { border-color: hsl(var(--primary) / 0.5); }
+  .product-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover::after { transform: scaleX(1); }
+  .product-tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: hsl(var(--accent-foreground)); background: hsl(var(--primary) / 0.15);
+    padding: 0.25rem 0.7rem; border-radius: 2rem; margin-bottom: 1rem;
+  }
+  .product-name {
+    font-family: var(--font-heading); font-size: 1.3rem; font-weight: 800;
+    color: hsl(var(--foreground)); margin-bottom: 0.6rem;
+  }
+  .product-desc { font-family: var(--font-body); font-size: 0.9rem; line-height: 1.65; color: hsl(var(--muted-foreground)); margin-bottom: 1.2rem; }
+  .product-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .product-bullets li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem; color: hsl(var(--muted-foreground));
+  }
+  .product-bullets li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: hsl(var(--primary)); flex-shrink: 0;
+  }
+
+  /* ── SLIDE 6: EXPERIENCE ── */
+  #slide-6 { padding: 40px 2.5rem 30px; }
+  #slide-6 .slide-inner { display: flex; flex-direction: column; height: 100%; }
+  #slide-6 .slide-logo { margin-bottom: 0.8rem; }
+  #slide-6 .section-title { font-size: 1.5rem !important; margin-bottom: 1rem; }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .exp-grid-card {
+    background: hsl(var(--surface-lowest));
+    border: 1px solid hsl(var(--border) / 0.15);
+    border-radius: 1.5rem;
+    padding: 1.4rem 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    box-shadow: 0 32px 64px hsl(var(--foreground) / 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .exp-grid-card:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 32px 64px hsl(var(--primary) / 0.1);
+    transform: translateY(-2px);
+  }
+  .exp-grid-icon {
+    width: 48px; height: 48px;
+    background: hsl(var(--primary) / 0.08);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    color: hsl(var(--primary));
+    flex-shrink: 0;
+  }
+  .exp-grid-icon svg { width: 24px; height: 24px; }
+  .exp-grid-label {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    line-height: 1.35;
+  }
+
+  /* ── SLIDE 7, 8, 9: DIAGRAM SLIDES ── */
+  #slide-7, #slide-8, #slide-9 { padding: 40px 2.5rem 30px; }
+  #slide-7 .slide-inner, #slide-8 .slide-inner, #slide-9 .slide-inner { display: flex; flex-direction: column; height: 100%; }
+  #slide-7 .slide-logo, #slide-8 .slide-logo, #slide-9 .slide-logo { margin-bottom: 0.8rem; }
+  #slide-7 .section-eyebrow, #slide-8 .section-eyebrow, #slide-9 .section-eyebrow { margin-bottom: 0.2rem; }
+  #slide-7 .section-title, #slide-8 .section-title, #slide-9 .section-title { font-size: 1.4rem !important; margin-bottom: 0.8rem; }
+
+  /* ── SLIDE 10: CLIENTS ── */
+  .client-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .client-logo-cell {
+    background: hsl(var(--surface-low));
+    border: 1px solid hsl(var(--border) / 0.15);
+    border-radius: 1.5rem;
+    padding: 1.8rem 1.5rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .client-logo-cell:hover {
+    background: hsl(var(--surface-high));
+    border-color: hsl(var(--border) / 0.3);
+  }
+  .client-logo-cell .logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: hsl(var(--muted-foreground));
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .client-logo-cell span {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .client-logo-cell img.logo-invert {
+    max-height: 52px;
+    width: 100%;
+    object-fit: contain;
+    opacity: 0.8;
+    filter: brightness(0) invert(1);
+  }
+
+  /* ── SLIDE 11: CTA ── */
+  #slide-11 {
+    text-align: center;
+    overflow: hidden;
+  }
+  #slide-11::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .cta-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, hsl(var(--primary) / 0.10) 0%, transparent 70%);
+  }
+  .cta-hero-line {
+    position: absolute; left: 0; right: 0; z-index: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--primary)) 40%, hsl(var(--primary-container)) 70%, transparent 100%);
+    animation: lineSlide 10s ease-in-out infinite;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+  .cta-hero-line:nth-child(2) { top: 35%; animation-delay: 0s; }
+  .cta-hero-line:nth-child(3) { top: 65%; animation-delay: 4s; }
+  #slide-11 .slide-inner { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: var(--font-heading); font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 800; color: hsl(var(--foreground)); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1.2rem;
+  }
+  .cta-title em { font-style: normal; }
+  .cta-subtitle { font-family: var(--font-body); font-size: 1.1rem; color: hsl(var(--muted-foreground)); margin-bottom: 2.5rem; }
+  .cta-contact {
+    margin-top: 3rem; font-family: var(--font-body); font-size: 0.9rem; color: hsl(var(--muted-foreground));
+  }
+  .cta-contact a { color: hsl(var(--primary)); text-decoration: none; }
+  .cta-contact a:hover { text-decoration: underline; }
+
+  /* ── BOTTOM NAV BAR ── */
+  .slide-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    z-index: 100;
+    font-family: var(--font-body);
+    background: hsl(var(--surface-lowest) / 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.3s;
+  }
+  .slide-nav.dark {
+    background: hsl(240 18% 7% / 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .slide-nav button {
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid hsl(var(--border) / 0.3);
+    background: transparent;
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    min-width: 40px;
+    height: 36px;
+  }
+  .slide-nav button:hover {
+    background: hsl(var(--primary) / 0.1);
+  }
+  .slide-nav button.active {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+  }
+  .slide-nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .slide-nav button:disabled:hover {
+    background: transparent;
+  }
+  /* Dark nav buttons */
+  .slide-nav.dark button {
+    border-color: hsl(0 0% 100% / 0.12);
+    color: hsl(0 0% 100% / 0.5);
+  }
+  .slide-nav.dark button:hover {
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+  .slide-nav.dark button.active {
+    background: hsl(254 91% 78%);
+    color: hsl(240 18% 7%);
+    border-color: hsl(254 91% 78%);
+  }
+  .slide-nav.dark button:disabled {
+    opacity: 0.3;
+  }
+  /* Hidden-slide dotted nav buttons */
+  .slide-nav button.hidden-slide {
+    border-style: dashed;
+    opacity: 0.45;
+  }
+  .slide-nav button.hidden-slide:hover { opacity: 0.8; }
+
+  /* Hide-slide toggle button */
+  .slide-hide-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid hsl(var(--border) / 0.2);
+    border-radius: var(--radius-sm);
+    background: hsl(var(--surface-lowest) / 0.6);
+    color: hsl(var(--muted-foreground));
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: all 0.2s;
+    opacity: 0;
+  }
+  .slide:hover .slide-hide-btn { opacity: 1; }
+  .slide-hide-btn:hover {
+    background: hsl(var(--surface-high));
+    color: hsl(var(--foreground));
+  }
+  .slide-hide-btn.is-hidden {
+    background: hsl(0 60% 55% / 0.08);
+    color: hsl(0 60% 55% / 0.7);
+    border-color: hsl(0 60% 55% / 0.3);
+  }
+  .slide.slide--hidden { display: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    animation: fade-up 0.6s ease-out both;
+  }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.10s; }
+  .d3 { animation-delay: 0.15s; }
+  .d4 { animation-delay: 0.20s; }
+  .d5 { animation-delay: 0.25s; }
+  .d6 { animation-delay: 0.30s; }
+
+  @media (max-width: 768px) {
+    .two-col, .product-grid, .three-col, .client-logo-grid, .team-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .team-card--featured { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .slide { padding: 60px 1.5rem 80px; }
+    .slide-nav button { font-size: 0.75rem; min-width: 34px; height: 32px; padding: 0 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 1: TITLE / HERO (dark) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="slide-1">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+  <div class="slide-inner" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:80vh;">
+    <div class="fade-up d1" style="margin-bottom:2.5rem;">
+      <svg width="420" height="76" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color:hsl(var(--foreground)); display:block;">
+        <g clip-path="url(#clip_title)">
+          <path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/>
+        </g>
+        <defs><clipPath id="clip_title"><rect width="110" height="20" fill="white"/></clipPath></defs>
+      </svg>
+    </div>
+    <div class="fade-up d2" style="width:60px; height:2px; background:hsl(var(--primary)); margin:0 auto 2rem; border-radius:2px;"></div>
+    <p class="fade-up d3" style="font-family:var(--font-body); font-size:clamp(1rem,2vw,1.25rem); font-weight:400; letter-spacing:0.18em; text-transform:uppercase; color:hsl(var(--muted-foreground));">You know the problem. We've already solved it.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 2: WHO WE ARE (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-2">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl2)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl2"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <div class="two-col">
+      <div>
+        <p class="section-eyebrow fade-up d1">Who We Are</p>
+        <h2 class="section-title fade-up d2">Fab veterans turned<br>software builders.</h2>
+        <div class="divider fade-up d2"></div>
+        <p class="section-subtitle fade-up d3">
+          We're ex-semiconductor engineers. We've worked fab programmes from the ground up — base build, tool install design, through to construction. We know the problems because we had them.
+        </p>
+        <ul class="value-list fade-up d4" style="margin-top:2rem">
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="1,6 4.5,10 11,2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Base build — civil, structural, MEP systems
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="1,6 4.5,10 11,2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Tool install design — layout, utility, integration
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="1,6 4.5,10 11,2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Construction — tracking, compliance, handover
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="1,6 4.5,10 11,2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Tools built from real programme experience
+          </li>
+        </ul>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div class="metric-card fade-up d3">
+          <div class="metric-card-num gradient-text">5 Continents.<br>20+ Fabs.</div>
+          <div class="metric-card-desc">Base build, tool install, and construction — delivered globally.</div>
+        </div>
+        <div class="metric-card fade-up d4">
+          <div class="metric-card-num gradient-text">Buy Time.<br>Save Money.<br>Reduce Errors.</div>
+          <div class="metric-card-desc">Every tool we build is measured against these three outcomes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 3: TEAM (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-3">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl3)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl3"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <p class="section-eyebrow fade-up d1">Our Team</p>
+    <h2 class="section-title fade-up d2">Engineers who crossed the divide.</h2>
+
+    <div class="team-grid">
+      <!-- Brian Culhane — Featured CEO card -->
+      <div class="team-card team-card--featured fade-up d3">
+        <div class="team-avatar">
+          <img src="headshots/bc.webp" alt="Brian Culhane">
+        </div>
+        <div>
+          <div class="team-name">Brian Culhane</div>
+          <div class="team-tagline"><span class="team-tagline-former">Formerly Lead Electrical Engineer &amp; Integration Specialist.</span> <span class="team-tagline-now">Now Software Architect &amp; CEO.</span></div>
+          <div class="team-bio">A qualified electrical engineer (BEng, UCC) with 25 years of experience working in semiconductor fabs and holding lead roles at PM Group and Jacobs on Intel projects . Frustrated by time wasted on spreadsheet-driven tasks in fab construction, he founded Basesite to replace manual engineering workflows with software.</div>
+        </div>
+      </div>
+
+      <!-- Donal Murtagh -->
+      <div class="team-card fade-up d4">
+        <div class="team-card-header">
+          <div class="team-avatar">
+            <img src="headshots/dm.webp" alt="Donal Murtagh">
+          </div>
+          <div>
+            <div class="team-name">Donal Murtagh</div>
+            <div class="team-tagline"><span class="team-tagline-former">Formerly BIM &amp; Tool Hook-Up Design Lead.</span> <span class="team-tagline-now">Now Director of Engineering.</span></div>
+          </div>
+        </div>
+        <div class="team-bio">30 years of industry experience with the last 20 focused on design within Pharma, Solar, and Semiconductor facilities. Now channels that deep construction knowledge into driving digital transformation at Basesite.</div>
+      </div>
+
+      <!-- Andrew Jones -->
+      <div class="team-card fade-up d4">
+        <div class="team-card-header">
+          <div class="team-avatar">
+            <img src="headshots/aj.webp" alt="Andrew Jones">
+          </div>
+          <div>
+            <div class="team-name">Andrew Jones</div>
+            <div class="team-tagline"><span class="team-tagline-former">Formerly 30-Year Intel Fab Facilities Engineer.</span> <span class="team-tagline-now">Now Director of Engineering Solutions.</span></div>
+          </div>
+        </div>
+        <div class="team-bio">15 years of Client and EPCM experience in advanced technology projects. Leading multi-disciplinary global teams in high-capex, fast-track engineering &amp; construction.</div>
+      </div>
+
+      <!-- Victor Zaltsman -->
+      <div class="team-card fade-up d5">
+        <div class="team-card-header">
+          <div class="team-avatar">
+            <img src="headshots/vs.png" alt="Victor Zaltsman">
+          </div>
+          <div>
+            <div class="team-name">Victor Zaltsman</div>
+            <div class="team-tagline"><span class="team-tagline-former">Formerly Tool Install Senior Design Manager, Intel.</span> <span class="team-tagline-now">Now AI Specialist.</span></div>
+          </div>
+        </div>
+        <div class="team-bio">Served as Tool Install Senior Design Manager at Intel Israel, managing the critical phase where process equipment is installed and connected. Now applies machine learning to the tool-install workflows he managed on the fab floor.</div>
+      </div>
+
+      <!-- Paul Flanagan -->
+      <div class="team-card fade-up d5">
+        <div class="team-card-header">
+          <div class="team-avatar">
+            <img src="headshots/pf.png" alt="Paul Flanagan">
+          </div>
+          <div>
+            <div class="team-name">Paul Flanagan</div>
+            <div class="team-tagline"><span class="team-tagline-former">Formerly Construction Engineer at Jacobs &amp; Arup.</span> <span class="team-tagline-now">Now Lead Developer.</span></div>
+          </div>
+        </div>
+        <div class="team-bio">Holds an MSc in Engineering Computation and previously worked as an electrical engineer at Jacobs, Arup, and AM Technical Solutions. Now builds the digital tools that automate the construction workflows he once performed manually.</div>
+      </div>
+
+      <!-- Shimrit Soleman -->
+      <div class="team-card fade-up d6">
+        <div class="team-card-header">
+          <div class="team-avatar">
+            <img src="headshots/ss.png" alt="Shimrit Soleman">
+          </div>
+          <div>
+            <div class="team-name">Shimrit Soleman</div>
+            <div class="team-tagline"><span class="team-tagline-former">Formerly Systems Integration Engineer at Intel.</span> <span class="team-tagline-now">Now Software Developer &amp; Integration Specialist.</span></div>
+          </div>
+        </div>
+        <div class="team-bio">Works at the intersection of software and semiconductor facility engineering, building integrations that connect Basesite's platform to the complex data ecosystems of fab construction projects.</div>
+      </div>
+
+      <!-- Ed Green -->
+      <div class="team-card fade-up d6">
+        <div class="team-card-header">
+          <div class="team-avatar">
+            <img src="headshots/eg.png" alt="Ed Green">
+          </div>
+          <div>
+            <div class="team-name">Ed Green</div>
+            <div class="team-tagline"><span class="team-tagline-former">Formerly Mechanical Engineer, Tesla Gigafactory Berlin.</span> <span class="team-tagline-now">Now Software Engineering Lead, BIM &amp; Engineering Applications.</span></div>
+          </div>
+        </div>
+        <div class="team-bio">Started as a mechanical engineer, spent 4 years on Tesla's Gigafactory Berlin, and steered his career from paper-based workflows to data-driven web applications. Now leads BIM and engineering application development.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 4: WHY BASESITE (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-4">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl4)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl4"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <div style="text-align:center; max-width:580px; margin:0 auto 3.5rem;">
+      <p class="section-eyebrow fade-up d1">Why Basesite</p>
+      <h2 class="section-title fade-up d2">We've done your job.<br>Now we build the tools for it.</h2>
+      <p class="section-subtitle fade-up d3" style="margin:0 auto">No generic software. No learning curve on your time. We come with the domain knowledge already built in.</p>
+    </div>
+    <div class="three-col">
+      <div class="feature-card fade-up d3">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <div class="feature-title">Full Lifecycle Experience</div>
+        <div class="feature-desc">
+          We've worked fab programmes from base build through tool install design to construction handover. We understand every phase — and every pain point.
+        </div>
+      </div>
+      <div class="feature-card fade-up d4">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="feature-title">Tools from Real Programmes</div>
+        <div class="feature-desc">
+          Our products weren't designed in isolation. They were shaped by working on real fab builds with previous clients — solving the problems that actually occur on the ground.
+        </div>
+      </div>
+      <div class="feature-card fade-up d5">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <div class="feature-title">Construction-Specific Digital Systems</div>
+        <div class="feature-desc">
+          We build tooling specifically for semiconductor construction workflows — not adapted from generic software. The integrations, the data structures, the UX — all designed for fab.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 5: PRODUCTS (dark) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="slide-5">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl5)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl5"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <p class="section-eyebrow fade-up d1">Products</p>
+    <h2 class="section-title fade-up d2">Products & Solutions we offer</h2>
+    <p class="section-subtitle fade-up d3">Purpose-built for semiconductor facility construction — from design coordination through to handover.</p>
+    <div class="product-grid">
+      <div class="product-card fade-up d3">
+        <div class="product-tag">Platform</div>
+        <div class="product-name">FacilityConnect</div>
+        <div class="product-desc">FacilityConnect unifies tool install schedules, utility capacity, and infrastructure design into one queryable platform. Built for semiconductor, pharma, and data center teams.</div>
+        <ul class="product-bullets">
+          <li>POC & Capacity Management</li>
+          <li>Demand over time forecasting</li>
+          <li>Integrates with your systems</li>
+        </ul>
+      </div>
+      <div class="product-card fade-up d4">
+        <div class="product-tag">Automation</div>
+        <div class="product-name">Facility Automizer</div>
+        <div class="product-desc">Automates repetitive construction workflows — submittals, RFIs, progress tracking, and reporting.</div>
+        <ul class="product-bullets">
+          <li>Automated submittal workflows</li>
+          <li>Progress tracking and reporting</li>
+          <li>Rules-based task routing</li>
+        </ul>
+      </div>
+      <div class="product-card fade-up d5">
+        <div class="product-tag">Field</div>
+        <div class="product-name">Install Insights</div>
+        <div class="product-desc">Real-time analytics for equipment  install programmes — tracking status, dependencies, and completion metrics.</div>
+        <ul class="product-bullets">
+          <li>Tool install status dashboards</li>
+          <li>Dependency mapping</li>
+          <li>Completion forecasting</li>
+        </ul>
+      </div>
+      <div class="product-card fade-up d6">
+        <div class="product-tag">Field</div>
+        <div class="product-name">Project Eye</div>
+        <div class="product-desc">AI-driven project meeting capture and analysis.</div>
+        <ul class="product-bullets">
+          <li>Centralises project meeting notes</li>
+          <li>Centralises issue capture</li>
+          <li>Enriched insights</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 6: EXPERIENCE (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-6">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl6)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl6"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <p class="section-eyebrow fade-up d1">Application &amp; Services Experience</p>
+    <h2 class="section-title fade-up d2">Tools we know inside out.</h2>
+    <div class="exp-grid" style="margin-top:2rem;">
+      <div class="exp-grid-card fade-up d1"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="exp-grid-label">Procore</div></div>
+      <div class="exp-grid-card fade-up d1"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><div class="exp-grid-label">Autodesk Construction Cloud</div></div>
+      <div class="exp-grid-card fade-up d1"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div class="exp-grid-label">AutoCAD Data Extraction</div></div>
+      <div class="exp-grid-card fade-up d2"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><div class="exp-grid-label">Revit API Integration</div></div>
+      <div class="exp-grid-card fade-up d2"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="exp-grid-label">Short Circuit Calculations</div></div>
+      <div class="exp-grid-card fade-up d2"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div class="exp-grid-label">Cable Sizing</div></div>
+      <div class="exp-grid-card fade-up d3"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="22" height="14" rx="7" ry="7"/><circle cx="16" cy="12" r="3"/></svg></div><div class="exp-grid-label">Breaker Selection</div></div>
+      <div class="exp-grid-card fade-up d3"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div><div class="exp-grid-label">SKM Automation Pipelines</div></div>
+      <div class="exp-grid-card fade-up d3"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="exp-grid-label">EasyPower Automation</div></div>
+      <div class="exp-grid-card fade-up d4"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><div class="exp-grid-label">Arc Flash Calculations</div></div>
+      <div class="exp-grid-card fade-up d4"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div><div class="exp-grid-label">Network Data Harvesting</div></div>
+      <div class="exp-grid-card fade-up d4"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div class="exp-grid-label">PDF Automations</div></div>
+      <div class="exp-grid-card fade-up d5"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><div class="exp-grid-label">Asset Management</div></div>
+      <div class="exp-grid-card fade-up d5"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="exp-grid-label">Power BI</div></div>
+      <div class="exp-grid-card fade-up d5"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M6.91 12.91A2 2 0 1 0 8 16H2"/></svg></div><div class="exp-grid-label">Pipe Flow</div></div>
+      <div class="exp-grid-card fade-up d5"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div class="exp-grid-label">SharePoint</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="exp-grid-label">Primavera P6</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div class="exp-grid-label">Quickbase</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><div class="exp-grid-label">Smart Sheets</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="exp-grid-label">P&amp;ID Data Extraction</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div><div class="exp-grid-label">SLD Data Extraction</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><div class="exp-grid-label">3D Model Web UI</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="exp-grid-label">User Management</div></div>
+      <div class="exp-grid-card fade-up d6"><div class="exp-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="exp-grid-label">Authentication</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 7: ARCHITECTURE (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-7">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl7)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl7"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <p class="section-eyebrow fade-up d1">Architecture</p>
+    <h2 class="section-title fade-up d2">Platform Architecture</h2>
+    <div class="fade-up d3" style="display:flex; justify-content:center; align-items:center; margin-top:1.5rem;">
+      <img src="../../Diagrams/TI Architecture.svg" alt="TI Architecture" style="max-width:100%; max-height:65vh; object-fit:contain; border-radius:1.5rem;">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 8: WORKFLOW (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-8">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl8)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl8"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <p class="section-eyebrow fade-up d1">Workflow</p>
+    <h2 class="section-title fade-up d2">Simple input, powerful output.</h2>
+    <div class="fade-up d3" style="display:flex; justify-content:center; align-items:center; margin-top:1.5rem;">
+      <img src="../../Diagrams/Excalidraw/TI End to end process.svg" alt="End to End Process" style="max-width:100%; max-height:65vh; object-fit:contain; border-radius:1.5rem;">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 9: BASIC WORKFLOW (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-9">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl9b)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl9b"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <p class="section-eyebrow fade-up d1">Workflow</p>
+    <h2 class="section-title fade-up d2">Basic Workflow</h2>
+    <div class="fade-up d3" style="display:flex; justify-content:center; align-items:center; margin-top:1.5rem;">
+      <img src="../../Diagrams/Excalidraw/TI simplified Workflow.svg" alt="Basic Workflow" style="max-width:100%; max-height:65vh; object-fit:contain; border-radius:1.5rem;">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 10: CLIENTS (dark) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="slide-10">
+  <div class="slide-inner">
+    <div class="slide-logo"><svg width="110" height="20" viewBox="0 0 110 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cl9)"><path d="M35.5028 11.3412C33.7228 11.0356 32.186 10.77 32.186 9.53671C32.186 8.70671 32.92 8.15116 34.0138 8.15116C35.4862 8.15116 36.3268 8.8156 36.5811 10.1878H40.3354C39.9401 7.04116 37.7459 5.31116 34.1437 5.31116C30.3294 5.31116 28.5904 7.61116 28.5904 9.7456C28.5904 12.9834 31.4087 13.4767 33.8938 13.91C35.6117 14.2112 37.093 14.4678 37.093 15.67C37.093 16.6356 36.2846 17.1878 34.8732 17.1878C33.3142 17.1878 32.2637 16.4389 32.0428 15.1767H28.2695C28.7892 18.2889 31.0933 20.0012 34.7689 20.0012C38.4444 20.0012 40.8706 18.1234 40.8706 15.4356C40.8706 12.2667 38.018 11.7756 35.5017 11.3423Z" fill="currentColor"/><path d="M51.4606 15.1756C51.0308 16.4067 50.1292 17.03 48.7745 17.03C47.0011 17.03 45.9073 15.7712 45.6941 13.4889L45.6841 13.3723H55.346V12.59C55.346 8.10005 52.7676 5.31116 48.619 5.31116C44.4704 5.31116 41.8398 8.06227 41.8398 12.67C41.8398 17.2778 44.4982 20.0012 48.7756 20.0012C52.2057 20.0012 54.6808 18.2012 55.4226 15.1767H51.4617ZM45.7741 11.1623C46.0983 9.27671 47.0811 8.28116 48.619 8.28116C50.1569 8.28116 51.113 9.27671 51.4373 11.1623L51.4584 11.2878H45.7541Z" fill="currentColor"/><path d="M63.6708 11.3412C61.8908 11.0356 60.354 10.77 60.354 9.53671C60.354 8.70671 61.088 8.15116 62.1817 8.15116C63.6542 8.15116 64.4948 8.8156 64.749 10.1878H68.5034C68.1081 7.04116 65.9139 5.31116 62.3117 5.31116C58.4973 5.31116 56.7584 7.61116 56.7584 9.7456C56.7584 12.9834 59.5767 13.4767 62.0618 13.91C63.7796 14.2112 65.261 14.4678 65.261 15.67C65.261 16.6356 64.4526 17.1878 63.0412 17.1878C61.4822 17.1878 60.4317 16.4389 60.2107 15.1767H56.4375C56.9572 18.2889 59.2613 20.0012 62.9368 20.0012C66.6123 20.0012 69.0386 18.1234 69.0386 15.4356C69.0386 12.2667 66.1859 11.7756 63.6697 11.3423Z" fill="currentColor"/><path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="currentColor"/><path d="M74.3882 5.7533H70.6094V19.5822H74.3882Z" fill="currentColor"/><path d="M81.7751 19.9999C82.72 19.9999 83.5873 19.8744 84.0692 19.6721V16.8455H83.4185C81.5929 16.8455 81.2254 15.9966 81.2254 14.6255V8.56881H84.0947V5.75325H81.2254V2.2677H77.4477V5.75325H75.7266V8.56881H77.4477V15.1199C77.4477 18.3577 78.9035 19.9988 81.7739 19.9988Z" fill="currentColor"/><path d="M94.4762 15.1756C94.0465 16.4067 93.1448 17.03 91.7901 17.03C90.0167 17.03 88.923 15.7712 88.7098 13.4889L88.6998 13.3723H98.3616V12.59C98.3616 8.10005 95.7832 5.31116 91.6346 5.31116C87.4861 5.31116 84.8555 8.06227 84.8555 12.67C84.8555 17.2778 87.5138 20.0012 91.7912 20.0012C95.2213 20.0012 97.6964 18.2012 98.4382 15.1767H94.4773ZM88.7897 11.1623C89.114 9.27671 90.0967 8.28116 91.6346 8.28116C93.1726 8.28116 94.1286 9.27671 94.4529 11.1623L94.474 11.2878H88.7697Z" fill="currentColor"/><path d="M20.7013 5.30996C17.1935 5.30996 14.8405 7.13107 14.3819 10.1866H18.1607C18.3927 9.00552 19.2467 8.33218 20.5192 8.33218C22.0905 8.33218 22.9211 9.18107 22.9211 10.7888V11.2088H22.8156C20.4159 11.2377 18.7625 11.47 17.1102 12.0133C14.9915 12.76 13.8711 14.16 13.8711 16.06C13.8711 18.4888 15.6089 19.9988 18.4083 19.9988C20.2216 19.9988 21.7651 19.2444 22.7545 17.8766L22.9366 17.6255V19.58H26.6987V10.8122C26.6987 7.36552 24.4568 5.30774 20.7024 5.30774ZM22.92 13.9733C22.92 15.9211 21.4753 17.4455 19.632 17.4455C18.4072 17.4455 17.6477 16.8166 17.6477 15.8C17.6477 14.1522 19.2411 13.3877 22.8122 13.3188L22.9211 13.3166Z" fill="currentColor"/><path d="M7.42209 5.08871L3.78655 7.18871L3.78766 0.0809326L0 2.2676V19.5809H5.71314C9.54967 19.5809 12.8465 16.5676 12.8887 12.7287C12.8887 12.6987 12.8887 12.6687 12.8887 12.6387C12.8887 9.11315 10.5957 6.12871 7.42098 5.08649ZM9.08551 12.6076C9.08551 14.562 7.50204 16.1454 5.54991 16.1454H3.78766V9.06871H5.54991C7.50315 9.06871 9.08551 10.6532 9.08551 12.6065Z" fill="currentColor"/></g><defs><clipPath id="cl9"><rect width="110" height="20" fill="white"/></clipPath></defs></svg></div>
+    <div style="text-align:center; max-width:580px; margin:0 auto 3.5rem;">
+      <p class="section-eyebrow fade-up d1">Clients</p>
+      <h2 class="section-title fade-up d2">Trusted by industry leaders.</h2>
+      <p class="section-subtitle fade-up d3" style="margin:0 auto;">We work with the world's leading semiconductor manufacturers, contractors, and engineering firms.</p>
+    </div>
+    <div class="client-logo-grid fade-up d4">
+      <div class="client-logo-cell">
+        <img src="logos/intel-logo.svg" alt="Intel" class="logo-invert">
+        <span>Semiconductor</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/globalfoundries-logo.svg" alt="GlobalFoundries" class="logo-invert">
+        <span>Semiconductor</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/analog-devices-logo.svg" alt="Analog Devices" class="logo-invert">
+        <span>Semiconductor</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/tata-logo.svg" alt="Tata" class="logo-invert">
+        <span>Engineering</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/turner.svg" alt="Turner" class="logo-invert">
+        <span>Construction</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/Jones-Engineering.svg" alt="Jones Engineering" class="logo-invert">
+        <span>MEP</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/kent-logo.svg" alt="Kent" class="logo-invert">
+        <span>Engineering</span>
+      </div>
+      <div class="client-logo-cell">
+        <img src="logos/sisk.svg" alt="Sisk" class="logo-invert">
+        <span>Construction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 11: CTA / CLOSING (light) -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="slide" id="slide-11">
+  <div class="cta-bg"></div>
+  <div class="cta-hero-line"></div>
+  <div class="cta-hero-line"></div>
+  <div class="slide-inner" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:70vh;">
+    <div class="fade-up d1">
+      <div class="pill-badge" style="margin-bottom:2rem;">Let's Talk</div>
+    </div>
+    <h2 class="cta-title fade-up d2">You know the problem.<br><em class="gradient-text">We've already solved it.</em></h2>
+    <p class="cta-subtitle fade-up d3">Purpose-built digital tools for semiconductor construction. No generic software. No learning curve.</p>
+    <div class="cta-contact fade-up d4">
+      <a href="mailto:info@basesite.com">info@basesite.com</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── BOTTOM NAVIGATION BAR ── -->
+<nav class="slide-nav" id="slideNav"></nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const nav = document.getElementById('slideNav');
+  const totalSlides = slides.length;
+  const darkSlides = new Set(['slide-1','slide-5','slide-10']);
+  const storageKey = 'hiddenSlides:' + location.pathname;
+  const hiddenSlides = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'));
+
+  function saveHidden() {
+    localStorage.setItem(storageKey, JSON.stringify([...hiddenSlides]));
+  }
+
+  let currentSlide = 0;
+
+  // Add hide buttons to every slide
+  slides.forEach((slide, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'slide-hide-btn';
+    if (hiddenSlides.has(idx)) {
+      btn.textContent = 'Hidden';
+      btn.classList.add('is-hidden');
+      slide.classList.add('slide--hidden');
+    } else {
+      btn.textContent = 'Hide';
+    }
+    btn.addEventListener('click', () => {
+      if (hiddenSlides.has(idx)) {
+        hiddenSlides.delete(idx);
+        btn.textContent = 'Hide';
+        btn.classList.remove('is-hidden');
+        slide.classList.remove('slide--hidden');
+      } else {
+        hiddenSlides.add(idx);
+        btn.textContent = 'Hidden';
+        btn.classList.add('is-hidden');
+        slide.classList.add('slide--hidden');
+        if (currentSlide === idx) {
+          const nxt = nextVisible(idx, 1);
+          const prv = nextVisible(idx, -1);
+          const target = nxt !== -1 ? nxt : prv;
+          if (target !== -1) goTo(target);
+        }
+      }
+      saveHidden();
+      buildNav(currentSlide);
+    });
+    slide.appendChild(btn);
+  });
+
+  function nextVisible(from, dir) {
+    let i = from + dir;
+    while (i >= 0 && i < totalSlides) {
+      if (!hiddenSlides.has(i)) return i;
+      i += dir;
+    }
+    return -1;
+  }
+
+  function buildNav(activeIdx) {
+    nav.innerHTML = '';
+    const activeId = slides[activeIdx].id;
+    nav.className = 'slide-nav' + (darkSlides.has(activeId) ? ' dark' : '');
+
+    const prevIdx = nextVisible(activeIdx, -1);
+    const prevBtn = document.createElement('button');
+    prevBtn.textContent = 'Prev';
+    prevBtn.disabled = prevIdx === -1;
+    prevBtn.addEventListener('click', () => { if (prevIdx !== -1) goTo(prevIdx); });
+    nav.appendChild(prevBtn);
+
+    const windowSize = 5;
+    let start, end;
+    if (totalSlides <= windowSize) {
+      start = 0;
+      end = totalSlides - 1;
+    } else {
+      start = activeIdx - Math.floor(windowSize / 2);
+      end = start + windowSize - 1;
+      if (start < 0) { start = 0; end = windowSize - 1; }
+      if (end >= totalSlides) { end = totalSlides - 1; start = end - windowSize + 1; }
+    }
+
+    for (let i = start; i <= end; i++) {
+      const btn = document.createElement('button');
+      btn.textContent = i + 1;
+      if (i === activeIdx) btn.classList.add('active');
+      if (hiddenSlides.has(i)) btn.classList.add('hidden-slide');
+      btn.addEventListener('click', () => goTo(i));
+      nav.appendChild(btn);
+    }
+
+    const nextIdx = nextVisible(activeIdx, 1);
+    const nextBtn = document.createElement('button');
+    nextBtn.textContent = 'Next';
+    nextBtn.disabled = nextIdx === -1;
+    nextBtn.addEventListener('click', () => { if (nextIdx !== -1) goTo(nextIdx); });
+    nav.appendChild(nextBtn);
+  }
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= totalSlides) return;
+    if (hiddenSlides.has(idx)) {
+      hiddenSlides.delete(idx);
+      saveHidden();
+      const slide = slides[idx];
+      slide.classList.remove('slide--hidden');
+      const hideBtn = slide.querySelector('.slide-hide-btn');
+      if (hideBtn) {
+        hideBtn.textContent = 'Hide';
+        hideBtn.classList.remove('is-hidden');
+      }
+    }
+    currentSlide = idx;
+    slides[idx].scrollIntoView({ behavior: 'smooth' });
+    buildNav(idx);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(slides).indexOf(entry.target);
+        if (idx !== -1) {
+          currentSlide = idx;
+          buildNav(idx);
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      const nxt = nextVisible(currentSlide, 1);
+      if (nxt !== -1) goTo(nxt);
+    }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prv = nextVisible(currentSlide, -1);
+      if (prv !== -1) goTo(prv);
+    }
+  });
+
+  buildNav(0);
+</script>
+</body>
+</html>

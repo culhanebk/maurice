@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+Presentations/Install Insights Conference Video/Install-Insights-Conference-Video.zip
+Presentations/Install Insights Conference Video/assets/Install Insights video.mp4
+*.log
+.claude/settings.json
+.claude/settings.local.json
+.claude/worktrees/
+FacilityConnect/marketing/website/remix-of-basesite-overview/
+outlook-mcp/
+*.mp4
+*.mov
+*.zip

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<title>FacilityConnect Short — 25.3% Weight Reduction</title>
+<style>
+  :root {
+    --primary: #3300ca;
+    --primary-container: #4C33E1;
+    --surface: #fbf9f8;
+    --surface-low: #f5f3f3;
+    --surface-lowest: #ffffff;
+    --surface-high: #edeaea;
+    --on-surface: #1b1c1c;
+    --on-primary: #ffffff;
+    --primary-fixed-dim: #c4b5fd;
+    --accent-glow: rgba(76, 51, 225, 0.35);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    background: #0a0a0f;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Manrope', sans-serif; overflow: hidden;
+  }
+  .canvas {
+    width: 1080px; height: 1920px;
+    position: absolute; top: 50%; left: 50%;
+    overflow: hidden; background: var(--on-surface);
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(var(--canvas-scale, 0.5));
+  }
+
+  .bg-radial { position: absolute; top: 50%; left: 50%; width: 1200px; height: 1200px; transform: translate(-50%, -55%); border-radius: 50%; background: radial-gradient(circle, rgba(76,51,225,0.18) 0%, transparent 70%); animation: radialPulse 5s ease-in-out infinite; }
+  @keyframes radialPulse { 0%, 100% { transform: translate(-50%,-55%) scale(1); opacity: 0.8; } 50% { transform: translate(-50%,-55%) scale(1.15); opacity: 1; } }
+  .ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; border: 1px solid rgba(76,51,225,0.08); transform: translate(-50%, -55%); }
+  .ring-1 { width: 400px; height: 400px; animation: ringPulse 4s ease-in-out infinite 0s; }
+  .ring-2 { width: 650px; height: 650px; animation: ringPulse 4s ease-in-out infinite 0.5s; }
+  .ring-3 { width: 900px; height: 900px; animation: ringPulse 4s ease-in-out infinite 1.0s; }
+  .ring-4 { width: 1150px; height: 1150px; animation: ringPulse 4s ease-in-out infinite 1.5s; }
+  @keyframes ringPulse { 0%, 100% { opacity: 0.3; transform: translate(-50%,-55%) scale(1); } 50% { opacity: 0.7; transform: translate(-50%,-55%) scale(1.03); } }
+  .noise { position: absolute; inset: 0; opacity: 0.03; pointer-events: none; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .content-flow { position: relative; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 80px 70px; height: 100%; text-align: center; }
+  .brand-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; opacity: 0; animation: fadeIn 0.6s ease-out 0.2s forwards; }
+  .brand-logo { display: flex; align-items: center; gap: 16px; }
+  .logo-text { font-size: 42px; font-weight: 800; color: var(--surface); letter-spacing: -0.02em; }
+  .logo-text span { color: var(--primary-fixed-dim); }
+  .brand-tag { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .big-number-section { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .big-number { font-size: 200px; font-weight: 800; line-height: 0.85; letter-spacing: -0.05em; background: linear-gradient(180deg, var(--surface) 30%, var(--primary-fixed-dim) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 0; animation: numberReveal 1.2s cubic-bezier(0.16,1,0.3,1) 0.6s forwards; }
+  @keyframes numberReveal { from { opacity: 0; transform: scale(0.6) translateY(40px); filter: blur(10px); } to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); } }
+  .big-label { font-size: 42px; font-weight: 700; color: var(--surface); letter-spacing: -0.02em; opacity: 0; animation: fadeSlideUp 0.8s ease-out 1.4s forwards; }
+  .big-sublabel { font-size: 30px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.5; max-width: 740px; opacity: 0; animation: fadeSlideUp 0.8s ease-out 1.7s forwards; }
+
+  .mini-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; width: 100%; opacity: 0; animation: fadeSlideUp 0.8s ease-out 2.0s forwards; }
+  .mini-stat { background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border-radius: 28px; padding: 56px 24px; position: relative; text-align: center; }
+  .mini-stat::before { content: ''; position: absolute; inset: 0; border-radius: 28px; border: 1px solid rgba(255,255,255,0.06); pointer-events: none; }
+  .mini-stat-num { font-size: 80px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; background: linear-gradient(135deg, var(--surface) 40%, var(--primary-fixed-dim)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .mini-stat-label { font-size: 26px; font-weight: 600; color: rgba(255,255,255,0.5); }
+
+  .capabilities { display: flex; flex-direction: column; gap: 24px; width: 100%; opacity: 0; animation: fadeSlideUp 0.8s ease-out 2.3s forwards; }
+  .cap-item { display: flex; align-items: center; gap: 32px; padding: 40px 44px; background: rgba(255,255,255,0.03); backdrop-filter: blur(16px); border-radius: 24px; position: relative; text-align: left; }
+  .cap-item::before { content: ''; position: absolute; inset: 0; border-radius: 24px; border: 1px solid rgba(255,255,255,0.04); pointer-events: none; }
+  .cap-icon { width: 72px; height: 72px; min-width: 72px; background: linear-gradient(135deg, var(--primary), var(--primary-container)); border-radius: 18px; display: flex; align-items: center; justify-content: center; }
+  .cap-icon svg { width: 36px; height: 36px; }
+  .cap-text { font-size: 34px; font-weight: 700; color: var(--surface); letter-spacing: -0.02em; }
+  .cap-desc { font-size: 24px; font-weight: 400; color: rgba(255,255,255,0.45); margin-top: 6px; }
+
+  .value-prop { text-align: center; opacity: 0; animation: fadeSlideUp 0.8s ease-out 2.6s forwards; }
+  .value-prop-text { font-size: 52px; font-weight: 800; color: var(--surface); letter-spacing: -0.03em; line-height: 1.2; }
+  .value-prop-text .gradient { background: linear-gradient(135deg, var(--primary-container), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .cta-area { opacity: 0; animation: fadeSlideUp 0.8s ease-out 3.0s forwards; }
+  .cta-button { display: inline-flex; align-items: center; gap: 16px; padding: 26px 60px; background: linear-gradient(135deg, var(--primary), var(--primary-container)); border-radius: 100px; font-size: 28px; font-weight: 700; color: var(--on-primary); text-decoration: none; box-shadow: 0 0 80px var(--accent-glow), 0 20px 60px rgba(0,0,0,0.3); position: relative; overflow: hidden; }
+  .cta-button::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%); animation: shimmer 3s ease-in-out infinite; }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .cta-url { margin-top: 20px; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="bg-radial"></div>
+  <div class="ring ring-1"></div><div class="ring ring-2"></div>
+  <div class="ring ring-3"></div><div class="ring ring-4"></div>
+  <div class="noise"></div>
+
+  <div class="content-flow">
+    <div class="brand-bar">
+      <div class="brand-logo">
+        <div class="logo-text">Facility<span>Connect</span></div>
+      </div>
+      <div class="brand-tag">by Basesite</div>
+    </div>
+
+    <div class="big-number-section">
+      <div class="big-number" id="counter">0%</div>
+      <div class="big-label">Lighter Facility. Same Output.</div>
+      <div class="big-sublabel">FacilityConnect's load-calc engine right-sized mechanical and structural loads — shedding a quarter of the steel, concrete, and equipment weight off the design.</div>
+    </div>
+
+    <div class="mini-stats">
+      <div class="mini-stat"><div class="mini-stat-num">25.3%</div><div class="mini-stat-label">Weight Cut</div></div>
+      <div class="mini-stat"><div class="mini-stat-num">1.2M</div><div class="mini-stat-label">Pounds Saved</div></div>
+      <div class="mini-stat"><div class="mini-stat-num">0</div><div class="mini-stat-label">Capacity Lost</div></div>
+    </div>
+
+    <div class="capabilities">
+      <div class="cap-item"><div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="cap-text">Right-Sized Load Calcs</div><div class="cap-desc">Demand factors modeled per asset, not guessed in a spreadsheet</div></div></div>
+      <div class="cap-item"><div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="cap-text">Structural Weight Savings</div><div class="cap-desc">Smaller HVAC, lighter roof framing, less dead load to carry</div></div></div>
+      <div class="cap-item"><div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="cap-text">Code-Validated</div><div class="cap-desc">Every reduction traceable back to NEC, ASCE, and ASHRAE limits</div></div></div>
+    </div>
+
+    <div class="value-prop">
+      <p class="value-prop-text">Stop over-engineering for loads you'll <span class="gradient">never actually see.</span></p>
+    </div>
+
+    <div class="cta-area">
+      <a class="cta-button" href="#">Run the Numbers <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <div class="cta-url">basesite.com/facilityconnect</div>
+    </div>
+  </div>
+</div>
+<script>
+  function fitCanvas() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920) * 0.95;
+    document.querySelector('.canvas').style.setProperty('--canvas-scale', s);
+  }
+  fitCanvas();
+  addEventListener('resize', fitCanvas);
+</script>
+<script>
+  setTimeout(() => {
+    const el = document.getElementById('counter');
+    const target = 25.3;
+    const duration = 2000;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = ease * target;
+      el.textContent = val.toFixed(1) + '%';
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = '25.3%';
+    }
+    requestAnimationFrame(tick);
+  }, 600);
+</script>
+</body>
+</html>
+</content>
+</invoke>

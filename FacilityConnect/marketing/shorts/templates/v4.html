@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FacilityConnect Short — Testimonial</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3300ca;
+    --primary-container: #4C33E1;
+    --surface: #fbf9f8;
+    --on-surface: #1b1c1c;
+    --on-primary: #ffffff;
+    --primary-fixed-dim: #c4b5fd;
+    --accent-glow: rgba(76, 51, 225, 0.35);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    background: #0a0a0f;
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1080px; height: 1920px;
+    position: absolute; top: 50%; left: 50%;
+    overflow: hidden;
+    background: linear-gradient(170deg, #0f0e1a 0%, var(--on-surface) 40%, #0f0e1a 100%);
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(var(--canvas-scale, 0.5));
+  }
+
+  /* ── BG ── */
+  .bg-orb {
+    position: absolute; border-radius: 50%; filter: blur(160px);
+  }
+  .orb-1 {
+    width: 700px; height: 700px; top: 15%; left: -150px;
+    background: var(--primary); opacity: 0.2;
+    animation: orbDrift 8s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 500px; height: 500px; bottom: 10%; right: -100px;
+    background: #7c3aed; opacity: 0.15;
+    animation: orbDrift 8s ease-in-out infinite 3s;
+  }
+  @keyframes orbDrift {
+    0%, 100% { transform: translateY(0); opacity: 0.15; }
+    50% { transform: translateY(-25px); opacity: 0.3; }
+  }
+
+  .noise {
+    position: absolute; inset: 0; opacity: 0.03; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── CONTENT FLOW ── */
+  .content-flow {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 70px;
+    height: 100%;
+  }
+
+  /* Brand bar */
+  .brand-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    opacity: 0; animation: fadeIn 0.6s ease-out 0.2s forwards;
+  }
+  .brand-logo { display: flex; align-items: center; gap: 16px; }
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px var(--accent-glow);
+  }
+  .logo-mark svg { width: 28px; height: 28px; }
+  .logo-text { font-size: 42px; font-weight: 800; color: var(--surface); letter-spacing: -0.02em; }
+  .logo-text span { color: var(--primary-fixed-dim); }
+  .brand-tag { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  /* Quote open mark */
+  .quote-open {
+    font-size: 180px; font-weight: 800; line-height: 0.6;
+    background: linear-gradient(135deg, var(--primary-container), #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    opacity: 0; animation: fadeSlideDown 0.7s ease-out 0.5s forwards;
+  }
+
+  /* Quote body */
+  .quote-body {
+    display: flex; flex-direction: column; gap: 56px;
+  }
+  .quote-text {
+    font-size: 62px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em;
+    color: var(--surface);
+    opacity: 0; animation: fadeSlideUp 1s ease-out 0.8s forwards;
+  }
+  .quote-text .highlight {
+    background: linear-gradient(135deg, var(--primary-container), #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* Attribution */
+  .attribution {
+    display: flex; align-items: center; gap: 28px;
+    opacity: 0; animation: fadeSlideUp 0.7s ease-out 1.6s forwards;
+  }
+  .attr-avatar {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: var(--on-primary);
+    flex-shrink: 0;
+  }
+  .attr-name { font-size: 30px; font-weight: 700; color: var(--surface); }
+  .attr-role { font-size: 24px; font-weight: 400; color: rgba(255,255,255,0.45); margin-top: 6px; }
+
+  /* Impact stats */
+  .impact-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    opacity: 0; animation: fadeSlideUp 0.8s ease-out 2.0s forwards;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    border-radius: 24px; padding: 40px 32px;
+    text-align: center; position: relative;
+  }
+  .impact-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.06); pointer-events: none;
+  }
+  .impact-num {
+    font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--surface) 40%, var(--primary-fixed-dim));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .impact-label {
+    font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.45);
+  }
+
+  /* CTA */
+  .cta-area {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    opacity: 0; animation: fadeSlideUp 0.8s ease-out 2.4s forwards;
+  }
+  .cta-tagline {
+    font-size: 38px; font-weight: 700; color: var(--surface); letter-spacing: -0.02em;
+  }
+  .cta-tagline .gradient {
+    background: linear-gradient(135deg, var(--primary-container), #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .cta-button {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 26px 60px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 100px; font-size: 28px; font-weight: 700;
+    color: var(--on-primary); text-decoration: none;
+    box-shadow: 0 0 80px var(--accent-glow), 0 20px 60px rgba(0,0,0,0.3);
+    position: relative; overflow: hidden;
+  }
+  .cta-button::after {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .cta-url { font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="noise"></div>
+
+  <div class="content-flow">
+    <div class="brand-bar">
+      <div class="brand-logo">
+        <div class="logo-text">Facility<span>Connect</span></div>
+      </div>
+      <div class="brand-tag">by Basesite</div>
+    </div>
+
+    <div class="quote-open">"</div>
+
+    <div class="quote-body">
+      <p class="quote-text">
+        We went from <span class="highlight">three weeks</span> of manual fault tracing to <span class="highlight">instant visibility</span> across every utility system in the fab.
+      </p>
+      <div class="attribution">
+        <div class="attr-avatar">SE</div>
+        <div>
+          <div class="attr-name">Senior Facility Engineer</div>
+          <div class="attr-role">Semiconductor Manufacturing, 300mm Fab</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-stats">
+      <div class="impact-card">
+        <div class="impact-num">3wk</div>
+        <div class="impact-label">→ Minutes</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">707</div>
+        <div class="impact-label">Assets Connected</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">100%</div>
+        <div class="impact-label">POC Coverage</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">5x</div>
+        <div class="impact-label">Faster Reviews</div>
+      </div>
+    </div>
+
+    <div class="cta-area">
+      <div class="cta-tagline">See why fab teams choose <span class="gradient">FacilityConnect</span></div>
+      <a class="cta-button" href="#">
+        Request a Demo
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <div class="cta-url">basesite.com/facilityconnect</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fitCanvas() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920) * 0.95;
+    document.querySelector('.canvas').style.setProperty('--canvas-scale', s);
+  }
+  fitCanvas();
+  addEventListener('resize', fitCanvas);
+</script>
+</body>
+</html>

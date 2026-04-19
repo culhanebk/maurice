@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FacilityConnect Short — Problem/Solution</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3300ca;
+    --primary-container: #4C33E1;
+    --surface: #fbf9f8;
+    --on-surface: #1b1c1c;
+    --on-primary: #ffffff;
+    --primary-fixed-dim: #c4b5fd;
+    --accent-glow: rgba(76, 51, 225, 0.35);
+    --danger: #e53935;
+    --danger-dim: rgba(229, 57, 53, 0.15);
+    --success: #43a047;
+    --success-dim: rgba(67, 160, 71, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; }
+
+  body {
+    background: #0a0a0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden;
+  }
+
+  .canvas {
+    width: 1080px;
+    height: 1920px;
+    position: absolute;
+    top: 50%; left: 50%;
+    overflow: hidden;
+    background: var(--on-surface);
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(var(--canvas-scale, 0.5));
+  }
+
+  /* ── BG ── */
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(76,51,225,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76,51,225,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { 0% { transform: translate(0,0); } 100% { transform: translate(60px,60px); } }
+
+  .bg-orb {
+    position: absolute; border-radius: 50%; filter: blur(140px);
+    animation: orbPulse 7s ease-in-out infinite;
+  }
+  .orb-1 { width: 600px; height: 600px; top: 60%; left: -100px; background: var(--primary); opacity: 0.3; }
+  .orb-2 { width: 500px; height: 500px; bottom: -100px; right: -100px; background: var(--primary-container); opacity: 0.25; animation-delay: 3s; }
+  @keyframes orbPulse {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.1); }
+  }
+
+  .noise {
+    position: absolute; inset: 0; opacity: 0.03; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── CONTENT ── */
+  .content-flow {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 70px;
+    height: 100%;
+  }
+
+  /* Brand */
+  .brand-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    opacity: 0; animation: fadeIn 0.6s ease-out 0.2s forwards;
+  }
+  .brand-logo { display: flex; align-items: center; gap: 16px; }
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px var(--accent-glow);
+  }
+  .logo-mark svg { width: 28px; height: 28px; }
+  .logo-text { font-size: 42px; font-weight: 800; color: var(--surface); letter-spacing: -0.02em; }
+  .logo-text span { color: var(--primary-fixed-dim); }
+  .brand-tag { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  /* Provocation headline */
+  .provocation {
+    text-align: center;
+  }
+  .provocation-question {
+    font-size: 82px; font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.03em; color: var(--surface);
+    opacity: 0; animation: scaleReveal 0.8s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+  }
+  .provocation-question .red { color: var(--danger); }
+  @keyframes scaleReveal {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Split comparison */
+  .split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+
+  .split-panel {
+    border-radius: 28px; padding: 48px 36px;
+    opacity: 0; transform: translateY(40px);
+  }
+  .split-old {
+    background: var(--danger-dim);
+    backdrop-filter: blur(20px);
+    animation: panelReveal 0.8s cubic-bezier(0.16,1,0.3,1) 1.2s forwards;
+  }
+  .split-old::before {
+    content: ''; position: absolute; inset: 0; border-radius: 28px;
+    border: 1px solid rgba(229,57,53,0.12); pointer-events: none;
+  }
+  .split-new {
+    background: var(--success-dim);
+    backdrop-filter: blur(20px);
+    animation: panelReveal 0.8s cubic-bezier(0.16,1,0.3,1) 1.5s forwards;
+  }
+  .split-new::before {
+    content: ''; position: absolute; inset: 0; border-radius: 28px;
+    border: 1px solid rgba(67,160,71,0.12); pointer-events: none;
+  }
+  .split-panel { position: relative; }
+
+  @keyframes panelReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-badge {
+    display: inline-block; padding: 8px 20px; border-radius: 100px;
+    font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 32px;
+  }
+  .split-old .panel-badge { background: rgba(229,57,53,0.2); color: var(--danger); }
+  .split-new .panel-badge { background: rgba(67,160,71,0.18); color: var(--success); }
+
+  .panel-list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
+  .panel-list li {
+    display: flex; align-items: flex-start; gap: 16px;
+    font-size: 26px; font-weight: 500; color: rgba(255,255,255,0.7); line-height: 1.35;
+  }
+  .panel-list .icon {
+    min-width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-top: 2px;
+  }
+  .split-old .icon { background: rgba(229,57,53,0.2); color: var(--danger); }
+  .split-new .icon { background: rgba(67,160,71,0.18); color: var(--success); }
+
+  /* Bottom answer */
+  .answer-block {
+    text-align: center;
+    opacity: 0; animation: fadeSlideUp 0.8s ease-out 2.0s forwards;
+  }
+  .answer-headline {
+    font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .answer-headline .gradient {
+    background: linear-gradient(135deg, var(--primary-container), #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .answer-headline .white { color: var(--surface); }
+
+  .cta-button {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 26px 60px; margin-top: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-radius: 100px; font-size: 28px; font-weight: 700;
+    color: var(--on-primary); text-decoration: none;
+    box-shadow: 0 0 80px var(--accent-glow), 0 20px 60px rgba(0,0,0,0.3);
+    position: relative; overflow: hidden;
+  }
+  .cta-button::after {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  .cta-url { margin-top: 24px; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="noise"></div>
+
+  <div class="content-flow">
+    <div class="brand-bar">
+      <div class="brand-logo">
+        <div class="logo-text">Facility<span>Connect</span></div>
+      </div>
+      <div class="brand-tag">by Basesite</div>
+    </div>
+
+    <div class="provocation">
+      <h1 class="provocation-question">Still tracking utilities in <span class="red">spreadsheets?</span></h1>
+    </div>
+
+    <div class="split">
+      <div class="split-panel split-old">
+        <div class="panel-badge">Before</div>
+        <ul class="panel-list">
+          <li><span class="icon">✕</span> Manual POC tracking</li>
+          <li><span class="icon">✕</span> Disconnected data silos</li>
+          <li><span class="icon">✕</span> Weeks to find faults</li>
+          <li><span class="icon">✕</span> No single source of truth</li>
+        </ul>
+      </div>
+      <div class="split-panel split-new">
+        <div class="panel-badge">After</div>
+        <ul class="panel-list">
+          <li><span class="icon">✓</span> Live utility dashboards</li>
+          <li><span class="icon">✓</span> Unified power network</li>
+          <li><span class="icon">✓</span> Instant fault analysis</li>
+          <li><span class="icon">✓</span> Auto-designed layouts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="answer-block">
+      <h2 class="answer-headline">
+        <span class="white">There's a</span> <span class="gradient">better way.</span>
+      </h2>
+      <a class="cta-button" href="#">
+        See FacilityConnect
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <div class="cta-url">basesite.com/facilityconnect</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fitCanvas() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920) * 0.95;
+    document.querySelector('.canvas').style.setProperty('--canvas-scale', s);
+  }
+  fitCanvas();
+  addEventListener('resize', fitCanvas);
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install Insights — Trade Show Backdrop (Landscape 2966×2470mm)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 2966mm 2470mm; margin: 0; }
+
+  :root {
+    --primary: 255 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-container: 249 74% 54%;
+    --primary-fixed-dim: 254 91% 85%;
+    --background: 240 18% 7%;
+    --foreground: 20 20% 98%;
+    --card: 240 16% 10%;
+    --card-foreground: 20 20% 98%;
+    --muted: 240 12% 14%;
+    --muted-foreground: 240 8% 68%;
+    --accent: 247 38% 19%;
+    --accent-foreground: 254 91% 85%;
+    --border: 246 12% 50%;
+    --surface-low: 240 14% 12%;
+    --surface-lowest: 240 12% 16%;
+    --surface-high: 240 12% 18%;
+    --surface-highest: 240 12% 22%;
+    --outline-variant: 248 12% 58%;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-container)));
+    --radius: 1rem;
+    --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --brand-purple: #2900cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 2966px;
+    height: 2470px;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-left {
+    position: absolute;
+    width: 1400px;
+    height: 1400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.10) 0%, transparent 70%);
+    top: 40%;
+    left: -200px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-right {
+    position: absolute;
+    width: 1200px;
+    height: 1200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.08) 0%, transparent 70%);
+    bottom: -200px;
+    right: 100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    padding: 100px 120px 80px;
+    gap: 60px;
+  }
+
+  /* Top bar spans full width */
+  .top-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-area svg {
+    width: 500px;
+    height: auto;
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: hsl(var(--primary));
+  }
+
+  /* Left column — text content */
+  .text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 60px;
+  }
+
+  .headline {
+    font-family: var(--font-heading);
+    font-size: 150px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    color: hsl(var(--foreground));
+  }
+
+  .headline .accent {
+    background-image: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subheadline {
+    font-family: var(--font-body);
+    font-size: 44px;
+    line-height: 1.5;
+    color: hsl(var(--muted-foreground));
+    max-width: 1100px;
+  }
+
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .feature-dot {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    margin-top: 10px;
+  }
+
+  .feature-text {
+    font-family: var(--font-body);
+    font-size: 34px;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    line-height: 1.4;
+  }
+
+  /* Right column — visuals */
+  .visual-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .dashboard-frame {
+    width: 1000px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow:
+      0 20px 80px hsl(var(--primary) / 0.15),
+      0 4px 20px rgba(0,0,0,0.4);
+    border: 2px solid hsl(var(--border) / 0.3);
+    background: hsl(var(--card));
+    position: relative;
+    z-index: 2;
+  }
+
+  .dashboard-frame object {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .phone-overlay {
+    position: absolute;
+    bottom: -40px;
+    right: -60px;
+    width: 380px;
+    z-index: 3;
+    filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5));
+  }
+
+  .phone-overlay object {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Footer spans full width */
+  .footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 40px;
+    border-top: 1.5px solid hsl(var(--border) / 0.15);
+  }
+
+  .footer-logo svg {
+    width: 220px;
+    height: auto;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .footer-url {
+    font-family: var(--font-body);
+    font-size: 28px;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .footer-cta {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    color: hsl(var(--primary-foreground));
+    background: var(--gradient-primary);
+    padding: 20px 50px;
+    border-radius: 16px;
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow-left"></div>
+  <div class="glow-right"></div>
+
+  <div class="content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="logo-area">
+        <svg viewBox="0 0 467.21143 115.28917" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(-19.181656,-40.783423)">
+            <g>
+              <g transform="matrix(1.1197518,0,0,1.0839114,-18.678863,13.766784)" style="fill:#2900cc;fill-opacity:1">
+                <path style="fill:#2900cc;fill-opacity:1;stroke-width:0.61" d="m 66.768927,70.732906 c -1.804793,0 -3.497576,0.433285 -5.003626,1.269895 1.292479,1.357064 2.401506,3.022039 3.282417,4.977711 a 6.0334106,6.0334106 0 0 1 1.748763,-0.258639 6.0334106,6.0334106 0 0 1 6.033781,6.032194 6.0334106,6.0334106 0 0 1 -5.487565,6.009758 c 5.62e-4,0.08907 0,0.178758 0,0.268894 0,7.436266 -2.290934,16.012621 -5.115585,23.761721 2.430343,5.3504 4.541815,9.02846 4.541815,9.02846 0,0 11.726671,-20.43612 11.726671,-35.033498 0,-10.218204 -5.099043,-16.056547 -11.726671,-16.056547 z m -9.886539,6.738613 c -1.170536,2.483964 -1.840184,5.612945 -1.840184,9.317939 0,1.321577 0.09476,2.690829 0.27042,4.088664 a 8.0147773,8.0147773 0 0 0 4.507296,-7.207291 8.0147773,8.0147773 0 0 0 -2.937686,-6.199312 z"/>
+                <circle cx="48.596443" cy="57.727844" style="fill:#2900cc;stroke-width:0.882172;fill-opacity:1" r="8.8216934"/>
+                <path style="fill:#2900cc;fill-opacity:1;stroke-width:0.737288" d="m 47.98462,69.537325 c -8.010557,0 -14.173093,7.057328 -14.173093,19.407704 0,17.643381 14.173093,42.344131 14.173093,42.344131 0,0 14.173402,-24.70075 14.173402,-42.344131 0,-12.350376 -6.162537,-19.407704 -14.173402,-19.407704 z m 0.03584,7.238274 a 7.2923803,7.2923803 0 0 1 7.293486,7.291691 7.2923803,7.2923803 0 0 1 -7.293486,7.293393 7.2923803,7.2923803 0 0 1 -7.291692,-7.293393 7.2923803,7.2923803 0 0 1 7.291692,-7.291691 z"/>
+                <circle cx="66.7686" cy="61.974228" style="fill:#2900cc;stroke-width:0.729871;fill-opacity:1" r="7.2987003"/>
+              </g>
+              <text x="82.300262" y="127.01947" style="font-weight:500;font-size:62.4666px;font-family:Manrope, 'DM Sans', Inter, system-ui, sans-serif;letter-spacing:-0.493154px"><tspan style="font-weight:600;font-family:Manrope;fill:#ffffff">Install</tspan></text>
+              <text x="262.40445" y="126.63527" style="font-weight:500;font-size:62.4666px;font-family:Manrope, 'DM Sans', Inter, system-ui, sans-serif;letter-spacing:-0.493154px"><tspan style="font-weight:600;font-family:Manrope;fill:#8b83f5;fill-opacity:1">Insights</tspan></text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <span class="section-label">Construction Completion Tracking</span>
+    </div>
+
+    <!-- Left: Text Content -->
+    <div class="text-column">
+      <div>
+        <h1 class="headline">
+          See Every<br>Install.<br>
+          <span class="accent">In Real Time.</span>
+        </h1>
+        <p class="subheadline">
+          Field markup becomes live dashboards — no manual takeoffs, no waiting for reports.
+        </p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">Mark completed areas on drawings — dashboards update automatically</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">Track progress by zone, system, and category in real time</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">Connects to PDF drawings, Revit models, and P6 schedules</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">Designed for the teams who build the fabs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Visuals -->
+    <div class="visual-column">
+      <div class="dashboard-frame">
+        <object type="image/svg+xml" data="assets/installinsights-demo4-dashboard.svg"></object>
+      </div>
+      <div class="phone-overlay">
+        <object type="image/svg+xml" data="assets/pixel9.svg"></object>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-logo">
+        <svg width="110" height="20" viewBox="0 0 110 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_bs2)">
+            <path d="M35.5028 11.3415C33.7228 11.036 32.186 10.7704 32.186 9.53708C32.186 8.70708 32.92 8.15152 34.0138 8.15152C35.4862 8.15152 36.3268 8.81597 36.5811 10.1882H40.3354C39.9401 7.04152 37.7459 5.31152 34.1437 5.31152C30.3294 5.31152 28.5904 7.61152 28.5904 9.74597C28.5904 12.9837 31.4087 13.4771 33.8938 13.9104C35.6117 14.2115 37.093 14.4682 37.093 15.6704C37.093 16.636 36.2846 17.1882 34.8732 17.1882C33.3142 17.1882 32.2637 16.4393 32.0428 15.1771H28.2695C28.7892 18.2893 31.0933 20.0015 34.7689 20.0015C38.4444 20.0015 40.8706 18.1237 40.8706 15.436C40.8706 12.2671 38.018 11.776 35.5017 11.3426L35.5028 11.3415Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M51.4606 15.176C51.0308 16.4071 50.1292 17.0304 48.7745 17.0304C47.0011 17.0304 45.9073 15.7715 45.6941 13.4893L45.6841 13.3726H55.346V12.5904C55.346 8.10041 52.7676 5.31152 48.619 5.31152C44.4704 5.31152 41.8398 8.06263 41.8398 12.6704C41.8398 17.2782 44.4982 20.0015 48.7756 20.0015C52.2057 20.0015 54.6808 18.2015 55.4226 15.1771H51.4617L51.4606 15.176ZM45.7741 11.1626C46.0983 9.27708 47.0811 8.28152 48.619 8.28152C50.1569 8.28152 51.113 9.27708 51.4373 11.1626L51.4584 11.2882H45.7541L45.7752 11.1626H45.7741Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M63.6708 11.3415C61.8908 11.036 60.354 10.7704 60.354 9.53708C60.354 8.70708 61.088 8.15152 62.1817 8.15152C63.6542 8.15152 64.4948 8.81597 64.749 10.1882H68.5034C68.1081 7.04152 65.9139 5.31152 62.3117 5.31152C58.4973 5.31152 56.7584 7.61152 56.7584 9.74597C56.7584 12.9837 59.5767 13.4771 62.0618 13.9104C63.7796 14.2115 65.261 14.4682 65.261 15.6704C65.261 16.636 64.4526 17.1882 63.0412 17.1882C61.4822 17.1882 60.4317 16.4393 60.2107 15.1771H56.4375C56.9572 18.2893 59.2613 20.0015 62.9368 20.0015C66.6123 20.0015 69.0386 18.1237 69.0386 15.436C69.0386 12.2671 66.1859 11.776 63.6697 11.3426L63.6708 11.3415Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M74.7643 2.26833C74.7643 1.01557 73.7494 0 72.4974 0C71.2454 0 70.2305 1.01557 70.2305 2.26833C70.2305 3.5211 71.2454 4.53667 72.4974 4.53667C73.7494 4.53667 74.7643 3.5211 74.7643 2.26833Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M74.3882 5.75293H70.6094V19.5818H74.3882V5.75293Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M81.7751 19.9998C82.72 19.9998 83.5873 19.8742 84.0692 19.672V16.8454H83.4185C81.5929 16.8454 81.2254 15.9965 81.2254 14.6254V8.56869H84.0947V5.75313H81.2254V2.26758H77.4477V5.75313H75.7266V8.56869H77.4477V15.1198C77.4477 18.3576 78.9035 19.9987 81.7739 19.9987L81.7751 19.9998Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M94.4762 15.176C94.0465 16.4071 93.1448 17.0304 91.7901 17.0304C90.0167 17.0304 88.923 15.7715 88.7098 13.4893L88.6998 13.3726H98.3616V12.5904C98.3616 8.10041 95.7832 5.31152 91.6346 5.31152C87.4861 5.31152 84.8555 8.06263 84.8555 12.6704C84.8555 17.2782 87.5138 20.0015 91.7912 20.0015C95.2213 20.0015 97.6964 18.2015 98.4382 15.1771H94.4773L94.4762 15.176ZM88.7897 11.1626C89.114 9.27708 90.0967 8.28152 91.6346 8.28152C93.1726 8.28152 94.1286 9.27708 94.4529 11.1626L94.474 11.2882H88.7697L88.7908 11.1626H88.7897Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M20.7013 5.30984C17.1935 5.30984 14.8405 7.13095 14.3819 10.1865H18.1607C18.3927 9.00539 19.2467 8.33206 20.5192 8.33206C22.0905 8.33206 22.9211 9.18095 22.9211 10.7887V11.2087H22.8156C20.4159 11.2376 18.7625 11.4698 17.1102 12.0132C14.9915 12.7598 13.8711 14.1598 13.8711 16.0598C13.8711 18.4887 15.6089 19.9987 18.4083 19.9987C20.2216 19.9987 21.7651 19.2443 22.7545 17.8765L22.9366 17.6254V19.5798H26.6987V10.8121C26.6987 7.36539 24.4568 5.30762 20.7024 5.30762L20.7013 5.30984ZM22.92 13.9732C22.92 15.9209 21.4753 17.4454 19.632 17.4454C18.4072 17.4454 17.6477 16.8165 17.6477 15.7998C17.6477 14.1521 19.2411 13.3876 22.8122 13.3187L22.9211 13.3165V13.9732H22.92Z" fill="hsl(240, 8%, 68%)"/>
+            <path d="M7.42209 5.08883L3.78655 7.18883L3.78766 0.0810547L0 2.26772V19.5811H5.71314C9.54967 19.5811 12.8465 16.5677 12.8887 12.7288C12.8887 12.6988 12.8887 12.6688 12.8887 12.6388C12.8887 9.11328 10.5957 6.12883 7.42098 5.08661L7.42209 5.08883ZM9.08551 12.6077C9.08551 14.5622 7.50204 16.1455 5.54991 16.1455H3.78766V9.06883H5.54991C7.50315 9.06883 9.08551 10.6533 9.08551 12.6066V12.6077Z" fill="hsl(240, 8%, 68%)"/>
+          </g>
+          <defs><clipPath id="clip0_bs2"><rect width="110" height="20" fill="white"/></clipPath></defs>
+        </svg>
+      </div>
+      <div class="footer-right">
+        <span class="footer-url">installinsights.com</span>
+        <span class="footer-cta">Schedule a Demo</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

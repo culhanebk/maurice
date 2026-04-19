@@ -1,0 +1,13 @@
+{
+  "name": "fc-shorts-pipeline",
+  "version": "1.0.0",
+  "description": "Generate MP4 videos from FacilityConnect HTML short templates using Playwright",
+  "type": "module",
+  "scripts": {
+    "generate": "node generate-video.mjs",
+    "generate:all": "node generate-video.mjs --all"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}
